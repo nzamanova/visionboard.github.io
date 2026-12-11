@@ -1,0 +1,30 @@
+name: vision-board
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-true}
+    volumes:
+      - data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

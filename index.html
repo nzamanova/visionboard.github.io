@@ -13,6 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121116);--soft:light-dark(#f3f1f4,#1d1b22);--ink:light-dark(#16141a,#f1eff4);--mute:light-dark(#5d5866,#a9a3b3);--line:light-dark(#e2dee6,#2f2c36);--acc:#e4572e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -82,6 +83,28 @@ input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:
 .tm{font:800 40px Archivo,sans-serif}
 .tr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
+<style>
+.auth{position:fixed;inset:0;z-index:50;background:#16141a;color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}
+.auth form{width:min(420px,100%);display:grid;gap:10px}
+.auth h2{font-size:clamp(48px,14vw,84px);font-weight:800;letter-spacing:-.03em;line-height:.9}.auth h2 span{color:var(--acc)}
+.auth input{background:#ffffff14;border-color:#ffffff33;color:#fff}
+.auth label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.auth .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.auth button{background:transparent;color:#fff;border-color:#ffffff55}
+.auth p{margin:0;color:#d9d5df;font-size:14px}
+#aerr{color:#ffb4a2;min-height:20px}
+</style>
+<div class="auth" id="auth" hidden><form id="af">
+ <h2>20<span>27</span></h2>
+ <p>Vision board: məqsədlər, vərdişlər, kitablar və həftəlik cərimə qumbarası. Daxil ol və ya yeni hesab yarat.</p>
+ <label>İstifadəçi adı<input id="au" autocomplete="username" required minlength="3" maxlength="32" autocapitalize="none" spellcheck="false"></label>
+ <label>Şifrə (ən azı 8 simvol)<input id="ap" type="password" autocomplete="current-password" required minlength="8"></label>
+ <p id="aerr" role="alert"></p>
+ <button class="pri">Daxil ol</button>
+ <button type="button" id="areg">Yeni hesab yarat</button>
+ <p>Hər kəsin lövhəsi ayrıdır. Başqaları sənin məlumatlarını görmür.</p>
+</form></div>
+
 <section id="welcome" hidden style="background:light-dark(#fff4d6,#2a2414);padding:22px 0"><div class="wrap">
  <h2 style="font-size:26px">Xoş gəldin! Lövhəni 3 addımda qur</h2>
  <ol style="margin:10px 0;padding-left:22px;display:grid;gap:6px">
@@ -89,7 +112,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:
   <li><a href="#goals">Məqsədlər</a> bölməsində kateqoriyaya bas, böyük məqsədlər və onların kiçik addımlarını əlavə et.</li>
   <li>“Tənzimləmələr”də kitab, su və idman hədəflərini seç. Cərimə qaydaları <a href="#fine">Cərimə qumbarası</a> bölməsindədir.</li>
  </ol>
- <p class="sub">Məlumatların yalnız bu brauzerdə saxlanılır. Telefonda da istifadə etmək üçün ehtiyat nüsxəni fayl kimi yüklə və orada bərpa et.</p>
+ <p class="sub" id="lsync">Məlumatların yalnız bu brauzerdə saxlanılır. Telefonda da istifadə etmək üçün ehtiyat nüsxəni fayl kimi yüklə və orada bərpa et.</p>
  <div class="tr" style="margin-top:10px"><button class="pri" id="wok">Başa düşdüm</button><button id="wset">Tənzimləmələri aç</button></div>
 </div></section>
 
@@ -286,12 +309,13 @@ dialog label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 </style>
 <footer><div class="wrap">
  <span id="status"></span>
+ <button id="lo" hidden>Çıxış</button>
  <button id="setb">Tənzimləmələr</button>
  <button id="dl">Ehtiyat nüsxəni yüklə</button>
  <label class="sub" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;cursor:pointer;font-weight:600;color:var(--ink)">Nüsxədən bərpa et<input type="file" id="upf" accept="application/json,.json" style="display:none"></label>
  <button id="exp">JSON-u kopyala</button>
  <button id="imp">JSON yapışdır</button>
- <p style="flex-basis:100%;margin:8px 0 0">Məlumatların yalnız bu brauzerdə saxlanılır və heç yerə göndərilmir. Başqa cihaza keçmək üçün “Ehtiyat nüsxəni yüklə” ilə faylı saxla, o biri cihazda “Nüsxədən bərpa et” ilə aç.</p>
+ <p id="fnote" style="flex-basis:100%;margin:8px 0 0">Məlumatların yalnız bu brauzerdə saxlanılır və heç yerə göndərilmir. Başqa cihaza keçmək üçün “Ehtiyat nüsxəni yüklə” ilə faylı saxla, o biri cihazda “Nüsxədən bərpa et” ilə aç.</p>
 </div></footer>
 
 <dialog id="dlg"><form method="dialog" id="frm">
@@ -330,7 +354,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 let S=JSON.parse($('state').textContent);
-const KEY='vision-board-2027';try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(L&&Array.isArray(L.cats))S=L}catch(e){}
+const BASE='vision-board-2027',DEF=$('state').textContent;let TOKEN=null,USER=null;try{TOKEN=localStorage.getItem('vb-token');USER=localStorage.getItem('vb-user')}catch(e){}
+let KEY=USER?BASE+':'+USER:BASE;try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(L&&Array.isArray(L.cats))S=L}catch(e){}
 let open=new Set();try{open=new Set(JSON.parse(sessionStorage.getItem('vbOpen')||'[]'))}catch(e){}
 let editing=null,ruleEdit=false;
 const pad=n=>String(n).padStart(2,'0');
@@ -391,11 +416,42 @@ S.v=4;
 if(!S.start)S.start=dkey(monday(0));
 /* ---- saving ---- */
 function setStatus(t){$('status').textContent=t}
+let SRV=false,pending=false,syncT=null;
 function save(){
  S.updated=Date.now();
- try{localStorage.setItem(KEY,JSON.stringify(S));setStatus('Bu cihazda yadda saxlanıldı')}catch(e){setStatus('Yadda saxlamaq alınmadı: brauzer yaddaşı bağlıdır')}
+ try{localStorage.setItem(KEY,JSON.stringify(S));setStatus(SRV?'Saxlanılır…':'Bu cihazda yadda saxlanıldı')}catch(e){setStatus('Yadda saxlamaq alınmadı: brauzer yaddaşı bağlıdır')}
+ if(SRV){pending=true;clearTimeout(syncT);syncT=setTimeout(pushSrv,1000)}
  render();
 }
+async function api(path,opt={}){
+ const r=await fetch(path,{cache:'no-store',...opt,headers:{'Content-Type':'application/json',...(TOKEN?{Authorization:'Bearer '+TOKEN}:{})}});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.error||'error'),{status:r.status});
+ return j}
+async function pushSrv(){
+ try{const r=await api('/api/data',{method:'PUT',body:JSON.stringify({data:S})});pending=false;try{localStorage.setItem(KEY+':srv',String(r.updated))}catch(e){}setStatus('Serverdə saxlanıldı · telefon və kompüterdə eyni')}
+ catch(e){if(e.status===401){showAuth('Sessiya bitib. Yenidən daxil ol.');return}setStatus('Serverə qoşulmaq alınmadı. 10 saniyədən sonra yenidən cəhd ediləcək.');clearTimeout(syncT);syncT=setTimeout(pushSrv,10000)}}
+async function pullSrv(){
+ if(pending)return;
+ try{const r=await api('/api/data');
+  if(!r.data){let L=null;try{if(sessionStorage.getItem('vb-new'))L=JSON.parse(localStorage.getItem(BASE)||'null')}catch(e){}
+   if(L&&Array.isArray(L.cats)&&L.cats.some(c=>c.goals.length)){S=L;pending=true;await pushSrv();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}location.reload();return}
+   pending=true;await pushSrv();return}
+  let have='';try{have=localStorage.getItem(KEY+':srv')||''}catch(e){}
+  if(String(r.updated)!==have){try{localStorage.setItem(KEY,JSON.stringify(r.data));localStorage.setItem(KEY+':srv',String(r.updated))}catch(e){}location.reload();return}
+  setStatus('Serverdə saxlanılır · telefon və kompüterdə eyni')}
+ catch(e){if(e.status===401)showAuth('Sessiya bitib. Yenidən daxil ol.');else setStatus('Serverə qoşulmaq alınmadı. Dəyişikliklər bu cihazda saxlanılır.')}
+ finally{try{sessionStorage.removeItem('vb-new')}catch(e){}}}
+function showAuth(msg){$('auth').hidden=false;$('aerr').textContent=msg||'';$('au').focus()}
+async function authSubmit(mode){
+ const u=$('au').value.trim().toLowerCase(),p=$('ap').value;$('aerr').textContent='';
+ const msgs={bad_username:'İstifadəçi adı 3–32 simvol olmalıdır: latın hərfləri, rəqəmlər, nöqtə, tire və alt xətt.',bad_password:'Şifrə ən azı 8 simvol olmalıdır.',user_exists:'Bu ad artıq var. Başqa ad seç və ya daxil ol.',wrong_login:'İstifadəçi adı və ya şifrə səhvdir.',too_many_attempts:'Çox cəhd oldu. 15 dəqiqədən sonra yenidən yoxla.',signup_closed:'Yeni hesab yaratmaq bağlıdır.'};
+ try{const r=await api(mode==='register'?'/api/register':'/api/login',{method:'POST',body:JSON.stringify({username:u,password:p})});
+  TOKEN=r.token;USER=r.username;try{localStorage.setItem('vb-token',TOKEN);localStorage.setItem('vb-user',USER)}catch(e){}
+  try{if(mode==='register')sessionStorage.setItem('vb-new','1')}catch(e){}
+  location.reload()}
+ catch(e){$('aerr').textContent=msgs[e.message]||'Xəta baş verdi. Bir az sonra yenidən yoxla.'}}
+function startSrv(){SRV=true;$('lo').hidden=false;$('lo').textContent=`Çıxış (${USER})`;$('fnote').textContent='Məlumatların bu serverdə sənin hesabında saxlanılır. Telefonda və kompüterdə eyni hesabla daxil ol. Şifrəni unutma: onu bərpa etmək mümkün deyil.';$('lsync').hidden=true;render();pullSrv()}
 
 /* ---- books ---- */
 function pagesRead(f,a,b){let n=0;for(const k of S.books){if((f&&k.f!==f)||k.man)continue;const L=k.log||[];for(let i=1;i<L.length;i++){const x=dayN(L[i].d),df=L[i].p-L[i-1].p;if(df>0&&x>=a&&x<=b)n+=df}}return n}
@@ -676,20 +732,31 @@ let motT;$('motto').addEventListener('input',e=>{S.motto=e.target.value;clearTim
 $('exp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));setStatus('JSON kopyalandı')}catch(e){$('d2t').textContent='JSON (əl ilə kopyalayın)';$('js').value=JSON.stringify(S);$('jOk').style.display='none';$('dlg2').showModal()}};
 $('imp').onclick=()=>{$('d2t').textContent='JSON-dan bərpa et';$('js').value='';$('jOk').style.display='';$('dlg2').showModal()};
 $('jX').onclick=()=>$('dlg2').close();
-$('frm2').addEventListener('submit',e=>{try{const n=JSON.parse($('js').value);if(!Array.isArray(n.cats))throw 0;localStorage.setItem(KEY,JSON.stringify(n));location.reload()}catch(x){e.preventDefault();setStatus('JSON düzgün deyil')}});
+async function replaceAll(n){S=n;try{localStorage.setItem(KEY,JSON.stringify(n))}catch(x){}if(SRV){pending=true;await pushSrv()}location.hash='';location.reload()}
+$('frm2').addEventListener('submit',e=>{try{const n=JSON.parse($('js').value);if(!Array.isArray(n.cats))throw 0;replaceAll(n)}catch(x){e.preventDefault();$('d2t').textContent='Mətn düzgün deyil. JSON-u tam yapışdır.';setStatus('JSON düzgün deyil')}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S.cats.some(c=>c.id===h)&&h!==selCat){selCat=h;renderGoals()}});
 
 function openSet(){$('sB').value=ST().bookGoal;$('sW').value=String(WB());$('sY').value=ST().yoga;$('sP').value=ST().pilates;$('sReset').textContent='Hər şeyi sil';$('sd').showModal()}
 $('setb').onclick=openSet;$('sX').onclick=()=>$('sd').close();
 $('sfrm').addEventListener('submit',()=>{S.set={bookGoal:Math.max(1,Math.round(+$('sB').value||40)),bottles:+$('sW').value||4,yoga:Math.max(0,Math.min(7,Math.round(+$('sY').value||0))),pilates:Math.max(0,Math.min(7,Math.round(+$('sP').value||0)))};save()});
-let rArm=0;$('sReset').onclick=()=>{if(Date.now()-rArm<4000){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{rArm=Date.now();$('sReset').textContent='Əminsən? Bütün məlumat silinəcək. Yenə bas'}};
+let rArm=0;$('sReset').onclick=()=>{if(Date.now()-rArm<4000){if(SRV){const n=JSON.parse(DEF);n.start=dkey(monday(0));replaceAll(n);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{rArm=Date.now();$('sReset').textContent='Əminsən? Bütün məlumat silinəcək. Yenə bas'}};
 $('dl').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vision-board-'+todayK()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);setStatus('Ehtiyat nüsxə yükləndi')};
-$('upf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=JSON.parse(await f.text());if(!Array.isArray(n.cats))throw 0;S=n;location.hash='';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}location.reload()}catch(x){setStatus('Fayl düzgün deyil')}e.target.value=''};
+$('upf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=JSON.parse(await f.text());if(!Array.isArray(n.cats))throw 0;await replaceAll(n)}catch(x){setStatus('Fayl düzgün deyil')}e.target.value=''};
 function showWelcome(){$('welcome').hidden=!S.welcome}
 $('wok').onclick=()=>{S.welcome=0;save();showWelcome()};$('wset').onclick=openSet;
 showWelcome();
 render();
 setStatus(S.updated?'Bu cihazda saxlanılır':'Hazırdır');
+$('af').addEventListener('submit',e=>{e.preventDefault();authSubmit('login')});
+$('areg').onclick=()=>{if($('af').reportValidity())authSubmit('register')};
+$('lo').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch(e){}try{localStorage.removeItem('vb-token');localStorage.removeItem('vb-user');localStorage.removeItem(KEY);localStorage.removeItem(KEY+':srv')}catch(e){}location.reload()};
+(async()=>{
+ let h=null;try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);const r=await fetch('/api/health',{cache:'no-store',signal:ac.signal});if(r.ok)h=await r.json()}catch(e){}
+ if(!h||!h.ok)return;
+ if(!h.signup)$('areg').hidden=true;
+ if(TOKEN&&USER)startSrv();else showAuth('');
+})();
+document.addEventListener('visibilitychange',()=>{if(SRV&&document.visibilityState==='visible')pullSrv(false)});
 
 }
 </script>
