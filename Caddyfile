@@ -1,5 +1,12 @@
-{$DOMAIN} {
+{
+	skip_install_trust
+}
+
+# The site runs on its own port, so it does not touch other sites on this server.
+# Port 80 and 443 belong to another Caddy, so a public certificate is not possible here:
+# Caddy makes its own certificate ("tls internal") and browsers show a warning once.
+{$SITE_ADDRESS} {
+	tls internal
 	encode gzip
-	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy app:3000
 }

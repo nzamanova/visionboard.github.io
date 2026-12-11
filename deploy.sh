@@ -11,7 +11,8 @@
 #   4. Rebuilds and restarts the site, then checks that it answers.
 #
 # Settings (optional, as environment variables):
-#   DOMAIN        site address, default 173-212-218-177.sslip.io (HTTPS works automatically)
+#   SERVER_IP     public address of the server, default 173.212.218.177
+#   HTTPS_PORT    port of the site, default 8443 (port 80 and 443 belong to another site)
 #   ALLOW_SIGNUP  "false" closes new sign-ups, default "true"
 #   BRANCH        git branch, default main
 
@@ -22,7 +23,8 @@ main() {
   local branch="${BRANCH:-main}"
   local app_dir="${APP_DIR:-/opt/vision-board}"
   local backup_dir="${BACKUP_DIR:-/opt/vision-board-backups}"
-  local domain="${DOMAIN:-}"
+  local server_ip="${SERVER_IP:-}"
+  local https_port="${HTTPS_PORT:-}"
   local allow_signup="${ALLOW_SIGNUP:-}"
 
   if [ "$(id -u)" -ne 0 ]; then
@@ -32,10 +34,13 @@ main() {
 
   # Keep the settings from the last run unless new values are given.
   if [ -f "$app_dir/.env" ]; then
-    [ -n "$domain" ] || domain="$(sed -n 's/^DOMAIN=//p' "$app_dir/.env")"
+    [ -n "$server_ip" ] || server_ip="$(sed -n 's/^SERVER_IP=//p' "$app_dir/.env")"
+    [ -n "$https_port" ] || https_port="$(sed -n 's/^HTTPS_PORT=//p' "$app_dir/.env")"
     [ -n "$allow_signup" ] || allow_signup="$(sed -n 's/^ALLOW_SIGNUP=//p' "$app_dir/.env")"
   fi
-  domain="${domain:-173-212-218-177.sslip.io}"
+  server_ip="${server_ip:-173.212.218.177}"
+  https_port="${https_port:-8443}"
+  local site="https://$server_ip:$https_port"
   allow_signup="${allow_signup:-true}"
 
   step "Checking git and Docker"
@@ -59,11 +64,12 @@ main() {
     git clone --depth 1 --branch "$branch" "$repo_url" "$app_dir"
   fi
   cd "$app_dir"
-  printf 'DOMAIN=%s\nALLOW_SIGNUP=%s\n' "$domain" "$allow_signup" > .env
+  printf 'SERVER_IP=%s\nHTTPS_PORT=%s\nSITE_ADDRESS=%s\nALLOW_SIGNUP=%s\n' \
+    "$server_ip" "$https_port" "$site" "$allow_signup" > .env
   chmod 600 .env
   echo "Version: $(git log -1 --format='%h %s (%cd)' --date=short)"
 
-  check_ports
+  check_port "$https_port"
 
   step "Backing up user data"
   mkdir -p "$backup_dir"
@@ -81,8 +87,7 @@ main() {
 
   step "Building and starting the site"
   if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
-    ufw allow 80/tcp >/dev/null
-    ufw allow 443/tcp >/dev/null
+    ufw allow "$https_port/tcp" >/dev/null
   fi
   docker compose up -d --build --remove-orphans
   docker image prune -f >/dev/null
@@ -103,8 +108,9 @@ main() {
   fi
 
   echo
-  echo "Done. The site is at: https://$domain"
-  echo "The first HTTPS certificate can take up to a minute after the first install."
+  echo "Done. The site is at: $site"
+  echo "The browser shows a certificate warning, because the certificate is made by this server."
+  echo "Choose 'Advanced' and then 'Proceed' once on each device."
   echo "Sign-ups open: $allow_signup"
 }
 
@@ -112,18 +118,23 @@ step() {
   printf '\n==> %s\n' "$*"
 }
 
-# Stop early if another program (for example nginx or Apache) already uses port 80 or 443.
-check_ports() {
-  local port users
-  for port in 80 443; do
-    users="$(ss -ltnpH "sport = :$port" 2>/dev/null || true)"
-    if [ -n "$users" ] && ! echo "$users" | grep -q docker; then
-      echo "Port $port is already used by another program:" >&2
-      echo "$users" >&2
-      echo "Stop that program or ask for help before you run this script again." >&2
-      exit 1
-    fi
-  done
+# Stop early if a program that is not this site already uses the port.
+check_port() {
+  local port="$1" users containers
+  containers="$(docker ps --format '{{.Names}} {{.Ports}}' | grep -E "[:]$port->" | grep -v '^vision-board-' || true)"
+  if [ -n "$containers" ]; then
+    echo "Port $port is already used by another container:" >&2
+    echo "$containers" >&2
+    echo "Choose another port, for example: HTTPS_PORT=8444 bash deploy.sh" >&2
+    exit 1
+  fi
+  users="$(ss -ltnpH "sport = :$port" 2>/dev/null | grep -v docker-proxy || true)"
+  if [ -n "$users" ]; then
+    echo "Port $port is already used by another program:" >&2
+    echo "$users" >&2
+    echo "Choose another port, for example: HTTPS_PORT=8444 bash deploy.sh" >&2
+    exit 1
+  fi
 }
 
 main "$@"; exit $?
