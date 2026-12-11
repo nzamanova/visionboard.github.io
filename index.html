@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 vision board</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%2316141a%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2228%22 fill=%22none%22 stroke=%22%23e4572e%22 stroke-width=%2210%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#16141a">
+<meta name="description" content="Pulsuz şəxsi məqsəd lövhəsi: məqsədlər, gündəlik vərdişlər, kitab izləyicisi və həftəlik cərimə qumbarası. Məlumatlar yalnız sizin brauzerinizdə saxlanılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121116);--soft:light-dark(#f3f1f4,#1d1b22);--ink:light-dark(#16141a,#f1eff4);--mute:light-dark(#5d5866,#a9a3b3);--line:light-dark(#e2dee6,#2f2c36);--acc:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-height:44px;width:100%}
+input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--c,#e4572e);margin:0}
+.sec{padding:30px 0}.sec>.wrap>h2{font-size:30px}.lead{color:var(--mute);margin:6px 0 16px;max-width:70ch}.sub{color:var(--mute);font-size:14px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.x{border:0;background:none;min-height:36px;padding:0 6px;color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,#e4572e)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#16141a;color:#fff;padding:34px 0 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.yr{font-size:clamp(72px,14vw,150px);font-weight:800;letter-spacing:-.03em;line-height:.9}.yr span{color:var(--acc)}
+#motto{background:transparent;border:0;border-bottom:1px dashed #ffffff55;border-radius:0;color:#fff;font-size:20px;padding:8px 0;margin-top:14px;max-width:620px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;color:#d9d5df;font-size:15px}.stats b{display:block;font:800 28px/1 Archivo,sans-serif;color:#fff}
+.ring{width:170px;height:170px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:13px;color:#d9d5df}.ring b{font:800 40px/1 Archivo,sans-serif;color:#fff}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff44;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.ring{width:140px;height:140px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1 class="yr">20<span>27</span></h1>
+   <input id="motto" aria-label="İlin şüarı" placeholder="İlin şüarını yazın…">
+   <div class="stats" id="stats"></div>
+   <nav class="nav"><a href="#today">Bu gün</a><a href="#week">Bu həftə</a><a href="#fine">Cərimə qumbarası</a><a href="#goals">Məqsədlər</a></nav>
+  </div>
+  <div class="ring" aria-label="Ümumi irəliləyiş">
+   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#e4572e" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 999"/></svg>
+   <div><b id="pct">0%</b>ümumi irəliləyiş</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.card h3 small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.card p{margin:0}
+.btl{display:flex;gap:10px}.btl button{flex:1;height:96px;padding:6px;border-radius:14px;display:grid;place-items:center;background:var(--soft);border:2px solid transparent}
+.btl button.on{border-color:#1a7fc4;background:light-dark(#e3f1fb,#13283a)}.btl svg{height:64px;width:auto}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dots span{height:32px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.dots span.on{background:var(--c,#1a7fc4);color:#fff}.dots span.fut{opacity:.4}.dots span.now{outline:2px solid var(--c,#1a7fc4)}
+.dots span[data-mem]{cursor:pointer}
+.big{min-height:52px}.big.on{background:#5b3fb8;border-color:#5b3fb8;color:#fff}
+.mv{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:4px;align-items:center;font-size:13px}
+.mv button{min-height:38px;padding:0;font-size:12px;border-radius:8px}.mv button.on{background:#d4462a;border-color:#d4462a;color:#fff}
+.mv button.p.on{background:#a62a68;border-color:#a62a68}.mv button.s.on{background:#0f6e74;border-color:#0f6e74}.mv b{font-weight:600}
+.tac{background:light-dark(#eef0ff,#1a1c33);border-radius:12px;padding:12px}.tac b{display:block;font:800 19px Archivo,sans-serif;margin-bottom:4px}
+.card details summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.card details ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px}
+.ml2{display:grid;gap:8px}.ml2 div{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.ml2 em{font-style:normal;font-weight:600;font-size:14px;color:#1f7a3a}.ml2 small{display:block;color:var(--mute);font-size:13px}.ml2 button{min-height:40px;padding:0}
+.prep{background:light-dark(#eaf6ee,#12241a);border-radius:12px;padding:10px 12px;font-size:14px}
+.tq{font:800 21px/1.3 Archivo,sans-serif}
+.tm{font:800 40px Archivo,sans-serif}
+.tr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<section id="welcome" hidden style="background:light-dark(#fff4d6,#2a2414);padding:22px 0"><div class="wrap">
+ <h2 style="font-size:26px">Xoş gəldin! Lövhəni 3 addımda qur</h2>
+ <ol style="margin:10px 0;padding-left:22px;display:grid;gap:6px">
+  <li>Yuxarıda ilin şüarını yaz.</li>
+  <li><a href="#goals">Məqsədlər</a> bölməsində kateqoriyaya bas, böyük məqsədlər və onların kiçik addımlarını əlavə et.</li>
+  <li>“Tənzimləmələr”də kitab, su və idman hədəflərini seç. Cərimə qaydaları <a href="#fine">Cərimə qumbarası</a> bölməsindədir.</li>
+ </ol>
+ <p class="sub">Məlumatların yalnız bu brauzerdə saxlanılır. Telefonda da istifadə etmək üçün ehtiyat nüsxəni fayl kimi yüklə və orada bərpa et.</p>
+ <div class="tr" style="margin-top:10px"><button class="pri" id="wok">Başa düşdüm</button><button id="wset">Tənzimləmələri aç</button></div>
+</div></section>
+
+<section class="sec" id="today"><div class="wrap">
+ <h2 id="tdh">Bu gün</h2>
+ <div class="tg">
+  <article class="card">
+   <h3>Su <small id="wl"></small></h3>
+   <p class="sub">Hər yarım litrlik butulkanı içəndə ona bas. Hədəfi “Tənzimləmələr”də dəyişə bilərsən.</p>
+   <div class="btl" id="btl"></div>
+   <div class="dots" id="wd" style="--c:#1a7fc4" aria-label="Bu həftə"></div>
+  </article>
+  <article class="card">
+   <h3>Jurnal <small id="js2"></small></h3>
+   <p id="jp"></p>
+   <button class="big" id="jb"></button>
+   <div class="dots" id="jd" style="--c:#5b3fb8" aria-label="Bu həftə"></div>
+  </article>
+  <article class="card">
+   <h3>Hərəkət <small id="mvs"></small></h3>
+   <p class="sub">Etdiyin günə bas. Gələcək günlər o gün gələndə açılır.</p>
+   <div class="mv" id="mv"></div>
+   <form class="tr" id="actf"><input name="n" placeholder="Yeni idman, məsələn üzgüçülük" aria-label="Yeni idman növü" style="flex:1;min-width:160px" required><button>Əlavə et</button></form>
+  </article>
+  <article class="card">
+   <h3>Yaddaş <small id="tw"></small></h3>
+   <div class="tac" id="tac"></div>
+   <p class="sub">Tapşırığı bu gün etdinsə, bu günün dairəsinə bas:</p>
+   <div class="dots" id="td" style="--c:#2b3bd6"></div>
+  </article>
+  <article class="card">
+   <h3>Spontan çıxış <small>1 dəqiqə</small></h3>
+   <p class="sub" id="tsrc"></p>
+   <p class="tq" id="ttq"></p>
+   <p class="sub">Struktur: fikrini de → səbəbini izah et → nümunə ver → fikrini təkrar et.</p>
+   <div class="tr"><span class="tm" id="ttm">1:00</span><button class="pri" id="tts">Başla</button><button id="ttn">Başqa mövzu</button></div>
+  </article>
+  <article class="card">
+   <h3>Sabahın menyusu <small id="mdt"></small></h3>
+   <div class="ml2" id="ml"></div>
+   <div class="prep" id="prep"></div>
+   <p class="sub">Lifli qidalar, qatıq və kefir, həftədə müxtəlif bitkilər. Ümumi məsləhətdir, həkim tövsiyəsini əvəz etmir.</p>
+  </article>
+ </div>
+</div></section>
+
+<style>
+#week{background:var(--soft)}
+.wg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:14px}
+@media(max-width:860px){.wg{grid-template-columns:1fr}}
+.wl{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:12px;align-content:start}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.wr .bar{grid-column:1/-1;height:10px}.wr b{font-weight:600}.wr span{font:800 17px Archivo,sans-serif}
+.wr small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.wt{display:grid;gap:12px;align-content:start}
+.tk{background:var(--bg);border-radius:18px;padding:16px;border-left:8px solid var(--c);display:grid;gap:8px}
+.tk h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.tk h3 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.tk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.tk label input{margin-top:1px}
+.tk .tr button{min-height:40px;font-size:14px}
+.ms{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ms label{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px;border-left:6px solid var(--c)}
+.ms small{display:block;color:var(--mute);font-size:13px}
+</style>
+<section class="sec" id="week"><div class="wrap">
+ <h2 id="wkh2">Bu həftə</h2>
+ <p class="lead">Bu hədəflər gündəlik qeydlərindən avtomatik hesablanır.</p>
+ <div class="wg">
+  <div class="wl" id="wrows"></div>
+  <div class="wt">
+   <article class="tk" style="--c:#2b3bd6" id="wspk"></article>
+   <article class="tk" style="--c:#0f6e74" id="wskl"></article>
+  </div>
+ </div>
+ <h3 style="font-size:22px;margin:22px 0 10px" id="msh">Bu ayın addımları</h3>
+ <ul class="ms" id="mst"></ul>
+</div></section>
+
+<style>
+.fine{background:light-dark(#fdebe4,#26171a)}
+.fine .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
+.fine h2{font-size:28px}.fine p{color:var(--mute);font-size:15px;margin:8px 0 16px}
+.tot{display:grid;gap:10px}.tot div{background:var(--bg);border-radius:14px;padding:12px 16px}
+.tot b{display:block;font:800 34px/1.1 Archivo,sans-serif;color:var(--acc)}.tot div+div b{font-size:24px;color:var(--ink)}
+.wk{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.wk strong{font:800 20px Archivo,sans-serif;margin-right:auto}.wk button{min-width:44px;padding:0 12px}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rl li{background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rl .rt{flex:1 1 200px;font-weight:600}.rl button{min-height:40px;padding:0 12px;font-size:14px}
+.rl .on.ok{background:#1f7a3a;border-color:#1f7a3a;color:#fff}.rl .on.miss{background:var(--acc);border-color:var(--acc);color:#fff}
+.paid{display:flex;align-items:center;gap:8px;font-size:14px;flex-basis:100%;color:var(--mute)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:6px;width:100%}.ed input{min-height:40px;padding:6px 10px}
+.lock{background:var(--bg);border-left:6px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 10px;color:var(--ink)!important}.lock:empty,.wkh:empty{display:none}.wkh{font-size:14px}
+@media(max-width:760px){.fine .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec fine" id="fine">
+ <div class="wrap">
+  <div>
+   <h2>Cərimə qumbarası</h2>
+   <p>Həftəlik öhdəliyi yerinə yetirmədinsə, cərimə məbləğini saving-ə qoyursan. Həftənin hesabı bazar günü açılır.</p>
+   <div class="tot" id="tot"></div>
+  </div>
+  <div>
+   <div class="wk"><strong id="wkl"></strong><button id="wp" aria-label="Əvvəlki həftə">‹</button><button id="wt">Bu həftə</button><button id="wn" aria-label="Növbəti həftə">›</button><button id="red">Qaydalar</button></div>
+   <p class="lock" id="lock"></p>
+   <ul class="rl" id="rl"></ul>
+   <p class="wkh" id="wkh"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-top:14px}
+.tile{background:var(--c);color:#fff;border:0;border-radius:18px;padding:16px;min-height:130px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;opacity:.88}
+.tile.sel{opacity:1;outline:4px solid var(--ink);outline-offset:3px}
+.tile b{font:800 24px/1.1 Archivo,sans-serif}.tile small{font:500 14px Inter,sans-serif;opacity:.9}
+.tile .bar{background:#ffffff40}.tile .bar i{background:#fff}
+.tile.add{background:none;color:var(--ink);border:2px dashed var(--line);justify-content:center;align-items:center;text-align:center}
+.cp{margin-top:20px;border-top:8px solid var(--c);border-radius:18px;background:var(--soft);padding:20px 16px}
+.cp>h3{font-size:30px;margin-bottom:12px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.goal{background:var(--bg);color:var(--ink);border-radius:14px;padding:14px}
+.goal h4{font-size:18px;font-family:Inter,sans-serif;font-weight:600;line-height:1.3}
+.why{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;gap:8px}
+.gh{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.gh button{min-height:36px;padding:0 10px;font-size:14px;flex:none}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.steps li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.steps li.done span{text-decoration:line-through;color:var(--mute)}.steps span{flex:1}.steps em{font-style:normal;font-size:13px;color:var(--mute)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;margin-top:8px}.add button{grid-column:1/-1}
+.tgl{width:100%;margin-top:10px;min-height:40px;background:var(--soft);border:0}
+.newg{border:2px dashed var(--line);background:none;min-height:80px;border-radius:14px}
+.tool{background:var(--bg);border-radius:18px;padding:18px;margin-top:16px}
+.tool>h3{font-size:24px;margin-bottom:4px}
+</style>
+<section class="sec" id="goals"><div class="wrap">
+ <h2>Məqsədlər</h2>
+ <p class="lead">Kateqoriyaya bas: içindəki məqsədlər, kiçik addımlar və həmin sahənin alətləri açılacaq.</p>
+ <div class="tiles" id="tiles"></div>
+ <div id="cpan"></div>
+</div></section>
+
+<style>
+.bks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:12px}
+@media(max-width:820px){.bks{grid-template-columns:1fr}}
+.bs{background:#2b3bd6;color:#fff;border-radius:18px;padding:20px}
+.bn{font:800 60px/1 Archivo,sans-serif;margin:4px 0 8px}.bn span{font-size:28px;opacity:.75}
+.bs .bar{background:#ffffff33;height:10px}.bs .bar i{background:#fff}.st{margin:10px 0 0;font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.kp div{background:#ffffff1f;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35}.kp div:first-child{grid-column:1/-1}
+.kp b{display:block;font:800 21px/1.2 Archivo,sans-serif}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:80px;position:relative}
+.mo i{display:block;background:#fff;border-radius:4px 4px 0 0;min-height:2px}.mo .tl{position:absolute;left:0;right:0;border-top:2px dashed #ffffffaa}
+.mll{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;text-align:center;opacity:.8;margin-top:4px}
+.bs h4{font-size:17px;margin:18px 0 6px}.bs ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.bform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;background:var(--soft);border-radius:18px;padding:16px}
+.bform h4{grid-column:1/-1;font-size:19px}.bform .w{grid-column:1/-1}.bform label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.bk{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;--c:#2b3bd6}
+.bk h4{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tag{font:600 12px Inter,sans-serif;background:var(--soft);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.est{font-size:14px;color:var(--mute);margin:8px 0}.est b{color:var(--ink)}
+.bu{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}.bu button{padding:0 12px}
+.dlist{list-style:none;padding:0;margin:0}.dlist li{padding:6px 0;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:480px){.bu{grid-template-columns:minmax(0,1fr) auto}.bform{grid-template-columns:1fr}}
+.skf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.skf{grid-template-columns:1fr}}
+.skf fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;margin:0}
+.skf legend{font-weight:600;padding:0 6px}
+.plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.plan li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}
+.plan li.now{font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.qs div{background:var(--c);color:#fff;border-radius:14px;padding:14px}.qs div.now{outline:4px solid var(--ink);outline-offset:2px}
+.qs b{display:block;font:800 18px Archivo,sans-serif}.qs small{opacity:.85}.qs p{margin:6px 0 0;font-size:14px}
+.lt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.lt article{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.sc{font:800 20px Archivo,sans-serif;color:#0f6e74}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.cnt div{background:var(--soft);border-radius:14px;padding:12px}.cnt b{display:block;font:800 28px Archivo,sans-serif}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#status{margin-right:auto}
+dialog{border:0;border-radius:18px;padding:22px;width:min(520px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}dialog h2{font-size:24px;margin-bottom:14px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.del{color:#c0392b;margin-right:auto}
+#qd{width:min(720px,96vw);max-height:90vh}
+.qq{border-top:1px solid var(--line);padding:12px 0}.qq p{font-weight:600;margin:0 0 8px}
+.qq label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-weight:400;margin:0;font-size:15px;cursor:pointer}
+.qq input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+.qq label.ok{background:light-dark(#dff2e5,#143222)}.qq label.bad{background:light-dark(#fde2dc,#3a1a14)}
+.why2{font-size:14px;color:var(--mute);margin-top:6px}.qres{font:800 24px Archivo,sans-serif;margin:10px 0}
+</style>
+<footer><div class="wrap">
+ <span id="status"></span>
+ <button id="setb">Tənzimləmələr</button>
+ <button id="dl">Ehtiyat nüsxəni yüklə</button>
+ <label class="sub" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;cursor:pointer;font-weight:600;color:var(--ink)">Nüsxədən bərpa et<input type="file" id="upf" accept="application/json,.json" style="display:none"></label>
+ <button id="exp">JSON-u kopyala</button>
+ <button id="imp">JSON yapışdır</button>
+ <p style="flex-basis:100%;margin:8px 0 0">Məlumatların yalnız bu brauzerdə saxlanılır və heç yerə göndərilmir. Başqa cihaza keçmək üçün “Ehtiyat nüsxəni yüklə” ilə faylı saxla, o biri cihazda “Nüsxədən bərpa et” ilə aç.</p>
+</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="frm">
+ <h2 id="dt">Məqsəd</h2>
+ <label for="fT">Böyük məqsəd</label><input id="fT" required>
+ <label for="fW">Niyə vacibdir?</label><textarea id="fW" rows="2"></textarea>
+ <label for="fD">Son tarix</label><select id="fD"></select>
+ <label for="fC">Kateqoriya</label><select id="fC"></select>
+ <div class="row"><button type="button" class="del" id="fDel">Sil</button><button type="button" id="fX">Ləğv et</button><button class="pri" id="fOk">Yadda saxla</button></div>
+</form></dialog>
+
+<dialog id="dlg2"><form method="dialog" id="frm2">
+ <h2 id="d2t">JSON</h2>
+ <textarea id="js" rows="10"></textarea>
+ <div class="row"><button type="button" id="jX">Bağla</button><button class="pri" id="jOk">Bərpa et</button></div>
+</form></dialog>
+
+<dialog id="sd"><form method="dialog" id="sfrm">
+ <h2>Tənzimləmələr</h2>
+ <label for="sB">İllik kitab hədəfi</label><input id="sB" type="number" min="1" inputmode="numeric">
+ <label for="sW">Gündəlik su hədəfi (litr)</label><select id="sW"><option value="2">1 litr</option><option value="3">1,5 litr</option><option value="4">2 litr</option><option value="5">2,5 litr</option><option value="6">3 litr</option></select>
+ <label for="sY">Həftədə neçə dəfə yoga</label><input id="sY" type="number" min="0" max="7" inputmode="numeric">
+ <label for="sP">Həftədə neçə dəfə pilates</label><input id="sP" type="number" min="0" max="7" inputmode="numeric">
+ <div class="row"><button type="button" class="del" id="sReset">Hər şeyi sil</button><button type="button" id="sX">Bağla</button><button class="pri">Yadda saxla</button></div>
+</form></dialog>
+
+
+<script type="application/json" id="state">{"updated":0,"motto":"","v":4,"cats":[{"id":"c1","name":"Karyera","color":"#0f6e74","goals":[]},{"id":"c2","name":"Sağlamlıq","color":"#d4462a","goals":[]},{"id":"c3","name":"Təhsil","color":"#2b3bd6","goals":[]},{"id":"c4","name":"Ruh və nizam","color":"#5b3fb8","goals":[]},{"id":"c5","name":"Arzular","color":"#a62a68","goals":[]}],"rules":[{"id":"r0","t":"Həftədə 1 kitab bitirmək","a":20,"auto":"book"},{"id":"r3","t":"Hər gün su hədəfi","a":20,"auto":"water"},{"id":"r4","t":"Həftəlik yoga və pilates hədəfi","a":20,"auto":"mv"}],"log":{},"books":[],"cplan":[],"toread":[],"acts":[{"c":"s","n":"İdman"}],"set":{"bookGoal":40,"bottles":4,"yoga":4,"pilates":2},"welcome":1}</script>
+
+<script>
+{
+const MO=['Yan','Fev','Mar','Apr','May','İyn','İyl','Avq','Sen','Okt','Noy','Dek'];
+const MOF=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+const PAL=['#0f6e74','#d4462a','#2b3bd6','#a62a68','#7a5c00','#1f7a3a','#5b3fb8'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S=JSON.parse($('state').textContent);
+const KEY='vision-board-2027';try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(L&&Array.isArray(L.cats))S=L}catch(e){}
+let open=new Set();try{open=new Set(JSON.parse(sessionStorage.getItem('vbOpen')||'[]'))}catch(e){}
+let editing=null,ruleEdit=false;
+const pad=n=>String(n).padStart(2,'0');
+const dkey=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+const dayN=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const fromN=n=>{const d=new Date(n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+const todayK=()=>dkey(new Date());
+const tN=()=>dayN(todayK());
+const kAdd=(k,n)=>dkey(fromN(dayN(k)+n));
+const monday=off=>{const n=new Date(),x=new Date(n.getFullYear(),n.getMonth(),n.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7+7*off);return x};
+const weekDays=off=>{const a=dayN(dkey(monday(off)));return[...Array(7)].map((_,i)=>dkey(fromN(a+i)))};
+const fmtD=d=>d.getDate()+' '+MO[d.getMonth()];
+const money=n=>(Math.round(n*100)/100)+' ₼';
+const DN=['B.e','Ç.a','Ç','C.a','C','Ş','B'];
+const dowName=k=>DN[(fromN(dayN(k)).getDay()+6)%7];
+const dec=x=>String(x).replace('.',',');
+const pct=g=>g.steps.length?Math.round(100*g.steps.filter(s=>s.d).length/g.steps.length):0;
+
+const TAC=[
+ ['Aktiv xatırlama','Oxuyub yenidən baxmaq əvəzinə, yaddaşdan geri çağırmaq. Tədqiqatlarda ən güclü üsullardan biridir.','Hər oxudan sonra kitabı bağla və yadında qalan 3 əsas fikri yaz. Sonra yoxla.'],
+ ['Aralıqlı təkrar','Eyni məlumatı bir dəfəyə yox, artan aralıqlarla təkrarlamaq.','Bu həftə öyrəndiyin 10 şeyi kartlara yaz (məsələn, Anki tətbiqində). 1, 3 və 7 gün sonra təkrarla.'],
+ ['Yaddaş sarayı','Məlumatı tanış yerlərlə əlaqələndirmək (method of loci).','Evində 10 yer seç. Hər gün 10 maddəlik siyahını (alış-veriş, sözlər) bu yerlərə “yerləşdir” və yaddaşdan söylə.'],
+ ['Qruplaşdırma','Uzun məlumatı kiçik qruplara bölmək (chunking).','Hər gün bir uzun siyahını və ya rəqəmi 3–4 elementlik qruplara bölüb əzbərlə.'],
+ ['Feynman üsulu','Öyrəndiyini sadə dillə başqasına izah etmək.','Gündə 1 anlayışı 12 yaşlı uşağa izah edirmiş kimi 5 cümlə ilə yaz. Çətinlik çəkdiyin yeri yenidən oxu.'],
+ ['Əlaqələndirmə','Yeni məlumatı artıq bildiyin şeylərə bağlamaq (elaboration).','Öyrəndiyin hər yeni fikir üçün “Bu niyə belədir?” və “Bunu nəyə bənzədirəm?” suallarına cavab yaz.'],
+ ['Söz və şəkil','Mətni sxem və ya şəkil ilə birləşdirmək (dual coding).','Gündə oxuduğun bir fikri kiçik sxem kimi çək: qutular və oxlarla.'],
+ ['Qarışıq məşq','Mövzuları ardıcıl yox, növbə ilə məşq etmək (interleaving).','Hər gün 2–3 fərqli mövzunu qarışıq təkrarla: məsələn, iş mövzusu, ingilis dili, kitab qeydləri.'],
+ ['Konkret nümunələr','Mücərrəd fikri real nümunələrlə yadda saxlamaq.','Hər yeni anlayış üçün həyatından və ya işindən 2 real nümunə yaz.'],
+ ['Yuxu','Yaddaş yuxu zamanı möhkəmlənir.','Bu həftə hər gün eyni saatda yat, 7–8 saat yuxu hədəflə. Yatmadan əvvəl 10 dəqiqə günün qeydlərini təkrarla.'],
+ ['Hərəkət','Aerob idman beyin sağlamlığını və yaddaşı dəstəkləyir.','Hər gün ən azı 20–30 dəqiqə sürətli gəzinti et.'],
+ ['Tək iş','Diqqət olmadan yaddaş da olmur. Çox iş bir yerdə diqqəti dağıdır.','Gündə 2 dəfə 25 dəqiqə telefonsuz işlə (Pomodoro). Bitəndə nə etdiyini 1 cümlə ilə yaz.']];
+const JP=['Bu gün nəyə görə minnətdaram?','Bu gün məni nə yordu və nə enerji verdi?','Bu gün hansı kiçik qələbəm oldu?','Hazırda hansı hissi daha çox hiss edirəm və niyə?','Sabah nəyi fərqli edərdim?','Bu gün dəyərlərimə uyğun nə etdim?','Hazırda başımı ən çox nə məşğul edir?','Bu gün kimə və necə yaxşılıq etdim?'];
+const MB=[['Kefirli yulaf, alma və qoz','Axşamdan yulafı kefirlə qarışdırıb soyuducuya qoy.'],['Qatıq, bal, giləmeyvə və kətan toxumu','Qatıq və meyvə al.'],['Pomidorlu yumurta, göyərti və tam taxıllı çörək','Pomidor və göyərti hazır olsun.'],['Qarabaşaq sıyığı və qatıq','Axşamdan qarabaşağı yu.'],['Pendir, xiyar, pomidor, göyərti, tam taxıllı çörək və 1 meyvə','Tərəvəzləri axşamdan yu.'],['Yulaf sıyığı, banan və darçın','Banan al.'],['İspanaqlı omlet və tam taxıllı lavaş','İspanağı axşamdan yu və doğra.']];
+const ML=[['Mərci şorbası və tərəvəz salatı','Axşamdan mərci şorbası bişir, səhər qaba qoy.'],['Toyuq, qarabaşaq və tərəvəz salatı','Axşamdan toyuğu və qarabaşağı bişir.'],['Noxudlu bulqur plovu və qatıq','Axşamdan noxudu isladın və ya hazır noxud al.'],['Bulqur və noxud salatı (göyərti, pomidor, limon)','Axşamdan bulquru bişir.'],['Lobya salatı və tam taxıllı çörək','Hazır və ya bişmiş lobya al.'],['Dovğa və toyuq kababı','Axşamdan dovğa bişir.'],['Tərəvəzli bulqur və kəsmik','Tərəvəzləri axşamdan doğra.']];
+const MD=[['Sobada balıq və bişmiş tərəvəz','Balığı və tərəvəzləri al.'],['Tərəvəz şorbası və kefir','Kök, kartof, kərəviz al.'],['Göyərti kükü və qatıq','Göyərtini yu və qurut.'],['Ajapsandal (badımcanlı tərəvəz) və qatıq','Badımcan, bibər, pomidor al.'],['Tərəvəzli toyuq şorbası','Toyuq və tərəvəz al.'],['Mərcimək salatı, xiyar və pomidor','Mərciməyi axşamdan bişir.'],['Göbələkli tərəvəz sote və qarabaşaq','Göbələk al.']];
+const TT=['Ən çox sevdiyin kitab hansıdır və niyə?','Uşaqlıqdan bir dərs danış.','İş yerində ən faydalı vərdişin nədir?','Bakıda bir turistə nəyi mütləq görməyi tövsiyə edərsən?','Texnologiya həyatımızı daha asan edir, yoxsa çətin?','Ən böyük səhvindən nə öyrəndin?','Gələcəkdə hansı bacarıq ən vacib olacaq?','Bir günlük başqa peşədə işləsəydin, hansını seçərdin?','Sənin üçün uğur nədir?','Son vaxtlar fikrini dəyişdiyin bir mövzu.','Səhər rejimin necədir və niyə?','Komanda işində ən vacib şey nədir?','Pul, vaxt və sağlamlıq: hansı daha vacibdir?','Ən çox ilham aldığın insan kimdir?','Telefonsuz bir gün necə keçərdi?','İngilis dilini öyrənməyin ən yaxşı yolu nədir?'];
+const SBOOKS=[
+ {id:'sb1',t:'Talk Like TED',a:'Carmine Gallo',w:'Ən uğurlu TED çıxışlarının sirləri: emosiya, yenilik və yadda qalmaq.'},
+ {id:'sb2',t:'TED Talks: The Official TED Guide to Public Speaking',a:'Chris Anderson',w:'Çıxışı bir əsas fikir ətrafında qurmaq, giriş və sonluq.'},
+ {id:'sb3',t:'Speaking Up Without Freaking Out',a:'Matt Abrahams',w:'Həyəcanı idarə etmək üçün praktik üsullar.'},
+ {id:'sb4',t:'Think Faster, Talk Smarter',a:'Matt Abrahams',w:'Hazırlıqsız danışmaq: iclas, sual-cavab, müsahibə.'},
+ {id:'sb5',t:'Resonate',a:'Nancy Duarte',w:'Təqdimatda hekayə strukturu və auditoriyanı aparmaq.'},
+ {id:'sb6',t:'Made to Stick',a:'Chip Heath, Dan Heath',w:'Fikri sadə və yadda qalan etmək.'},
+ {id:'sb7',t:'Win Every Argument',a:'Mehdi Hasan',w:'İnandırmaq, debat və arqument qurmaq.'},
+ {id:'sb8',t:'Confessions of a Public Speaker',a:'Scott Berkun',w:'Real çıxış təcrübəsi: səhvlər, auditoriya, hazırlıq.'}];
+const SVID=['Julian Treasure: “How to speak so that people want to listen” (TED)','Chris Anderson: “TED’s secret to great public speaking” (TED)','Nancy Duarte: “The secret structure of great talks” (TEDx)','Matt Abrahams: “Think Fast, Talk Smart: Communication Techniques” (Stanford GSB, YouTube)','Simon Sinek: “How great leaders inspire action” (TEDx)','Brené Brown: “The power of vulnerability” (TEDx)','Will Stephen: “How to sound smart in your TEDx Talk” (TEDx)','Özün bir TED çıxışı seç: girişini, əsas fikrini və sonluğunu qeyd et'];
+const SPOD=['həyəcanı idarə etmək (anxiety)','çıxışın strukturu (structure)','hekayə danışmaq (storytelling)','hazırlıqsız danışmaq (impromptu speaking)','sual-cavab (Q&A)','inandırmaq (persuasion)','dinləmək (listening)','səs və bədən dili (voice, body language)'];
+const SPH=[{n:'1. Həyəcanı idarə et',m:'Yanvar–mart',c:'#0f6e74',b:['sb3','sb1']},{n:'2. Struktur və hekayə',m:'Aprel–iyun',c:'#2b3bd6',b:['sb2','sb5']},{n:'3. Hazırlıqsız danışmaq',m:'İyul–sentyabr',c:'#d4462a',b:['sb4','sb6']},{n:'4. İnandırmaq',m:'Oktyabr–dekabr',c:'#a62a68',b:['sb7','sb8']}];
+const AREA={Technical:'Texniki','Soft skills':'Soft skill',AI:'AI',Certificate:'Sertifikat',Portfolio:'Portfolio','Job search':'İş axtarışı'};
+const ACOL={Technical:'#2b3bd6','Soft skills':'#a62a68',AI:'#5b3fb8',Certificate:'#0f6e74',Portfolio:'#7a5c00','Job search':'#d4462a'};
+
+/* ---- defaults and one-time migrations ---- */
+for(const k of ['rules','learn','books'])S[k]=S[k]||[];
+for(const k of ['log','water','jr','mv','mem','meals','spk','skw'])S[k]=S[k]||{};
+S.acts=S.acts||[{c:'s',n:'İdman'}];S.toread=S.toread||[];S.cplan=S.cplan||[];S.set=Object.assign({bookGoal:+S.bookGoal||40,bottles:4,yoga:4,pilates:2},S.set||{});
+const ST=()=>S.set,WB=()=>Math.max(1,+ST().bottles||4);
+S.v=4;
+if(!S.start)S.start=dkey(monday(0));
+/* ---- saving ---- */
+function setStatus(t){$('status').textContent=t}
+function save(){
+ S.updated=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(S));setStatus('Bu cihazda yadda saxlanıldı')}catch(e){setStatus('Yadda saxlamaq alınmadı: brauzer yaddaşı bağlıdır')}
+ render();
+}
+
+/* ---- books ---- */
+function pagesRead(f,a,b){let n=0;for(const k of S.books){if((f&&k.f!==f)||k.man)continue;const L=k.log||[];for(let i=1;i<L.length;i++){const x=dayN(L[i].d),df=L[i].p-L[i-1].p;if(df>0&&x>=a&&x<=b)n+=df}}return n}
+function pace(f){const bs=S.books.filter(k=>(!f||k.f===f)&&!k.man&&(k.log||[]).length>1);if(!bs.length)return 0;const t=tN(),first=Math.min(...bs.map(k=>dayN(k.log[0].d))),span=Math.max(1,Math.min(14,t-first+1));return pagesRead(f,t-span+1,t)/span}
+function spd(f){let p=0,d=0;for(const b of S.books){if(!b.done||(f&&b.f!==f))continue;const L=b.log||[],st=L[0];const days=b.days||(st?dayN(b.done)-dayN(st.d)+1:0);const pages=b.pg-(st&&!b.man?+st.p||0:0);if(days>0&&pages>0){p+=pages;d+=days}}return d?p/d:0}
+function bookPlan(){
+ const B=S.books,goal=+ST().bookGoal||40,t=tN(),Y0=dayN('2027-01-01'),Y1=dayN('2028-01-01');
+ const fin=B.filter(b=>b.done&&b.done.startsWith('2027-')).length,left=Math.max(1,Y1-Math.max(t,Y0)),rem=Math.max(0,goal-fin);
+ const sized=B.filter(b=>b.pg>0),avg=sized.length?sized.reduce((n,b)=>n+ +b.pg,0)/sized.length:250;
+ const openB=B.filter(b=>!b.done),inProg=openB.reduce((n,b)=>n+(+b.cur||0),0);
+ const req=Math.max(0,rem*avg-inProg)/left;
+ return{B,goal,t,Y0,Y1,fin,left,rem,avg,openB,inProg,req}}
+function curBook(){const o=S.books.filter(b=>!b.done);const last=b=>{const L=b.log||[];return L.length?dayN(L[L.length-1].d):0};if(o.length)return o.sort((a,b)=>last(b)-last(a))[0];const d=S.books.filter(b=>b.done).sort((a,b)=>b.done.localeCompare(a.done));return d[0]||null}
+function setPage(id,v){const b=S.books.find(b=>b.id===id);if(!b)return;const p=Math.max(0,Math.min(+b.pg,Math.round(+v)));b.cur=p;(b.log=b.log||[]).push({d:todayK(),p});if(p>=b.pg)b.done=todayK();save()}
+
+/* ---- skills, speaking, topics ---- */
+const wkIdx=k=>Math.floor((dayN(k)-dayN('2026-12-07'))/7);
+function cpMonth(){const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)}
+function cpNow(){const m=cpMonth();return S.cplan.filter(x=>x.m===m||(x.m<m&&!x.d))}
+function weekTopic(wk){const L=S.cplan.filter(x=>x.m===cpMonth()&&/Technical|AI|Certificate/.test(x.a));if(!L.length)return null;return L[((wkIdx(wk)%L.length)+L.length)%L.length]}
+function speakWeek(wk){
+ const d=fromN(dayN(wk)),ph=d.getFullYear()<2027?0:Math.floor(d.getMonth()/3),P=SPH[ph];
+ const i=Math.max(0,Math.floor((dayN(wk)-dayN('2027-01-04'))/7)),iq=d.getFullYear()<2027?0:Math.floor((dayN(wk)-dayN(d.getFullYear()+'-'+pad(ph*3+1)+'-01'))/7);
+ const bk=SBOOKS.find(b=>b.id===P.b[iq<7?0:1]);
+ return{ph,P,bk,v:SVID[i%SVID.length],p:SPOD[i%SPOD.length]}}
+function bookTopics(b){const T=b.t;return(b.topics||[]).concat([`“${T}” kitabının əsas fikrini 1 dəqiqədə danış.`,`“${T}” kitabında ən çox yadında qalan səhnə və ya fikir hansıdır?`,`“${T}” kitabındakı hansı personaj və ya ideya sənə yaxındır, niyə?`,`“${T}” kitabından öyrəndiyin bir şeyi həyatında necə tətbiq edərsən?`,`“${T}” kitabını bir dostuna tövsiyə et: niyə oxumalıdır?`,`“${T}” kitabında razılaşmadığın bir məqam varmı?`])}
+let ttOff=0,ttT=null;
+
+/* ---- render: hero ---- */
+function renderHero(){
+ const st=S.cats.flatMap(c=>c.goals.flatMap(g=>g.steps)),done=st.filter(s=>s.d).length,p=st.length?Math.round(100*done/st.length):0;
+ $('pct').textContent=p+'%';$('arc').setAttribute('stroke-dasharray',(2.7646*p).toFixed(1)+' 999');
+ const t=tN(),Y0=dayN('2027-01-01'),days=t<Y0?['2027-yə qalan gün',Y0-t]:['İlin sonuna qalan gün',Math.max(0,dayN('2028-01-01')-t)];
+ $('stats').innerHTML=[[S.cats.reduce((n,c)=>n+c.goals.length,0),'böyük məqsəd'],[done+' / '+st.length,'addım'],[money(fineTotals().f),'cərimə qumbarasında'],[days[1],days[0]]].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+ if(document.activeElement!==$('motto'))$('motto').value=S.motto||'';
+}
+
+/* ---- render: today ---- */
+const BOT=f=>`<svg viewBox="0 0 30 64" aria-hidden="true"><rect x="10" y="2" width="10" height="8" rx="2" fill="${f?'#1a7fc4':'#9aa'}"/><path d="M8 12h14l4 8v38a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V20z" fill="${f?'#1a7fc4':'none'}" stroke="#1a7fc4" stroke-width="2.5"/></svg>`;
+const wdots=(fn,attr)=>{const t=todayK();return weekDays(0).map(k=>`<span class="${fn(k)?'on ':''}${dayN(k)>tN()?'fut ':''}${k===t?'now':''}" ${attr&&k===t?attr:''}>${dowName(k)}</span>`).join('')};
+function mealOf(k){const m=S.meals[k];if(m&&m.ai)return m.ai;const base=dayN(k),o=m&&m.o||[0,0,0];return[MB[(base+o[0])%MB.length],ML[(base*3+1+o[1])%ML.length],MD[(base*5+2+o[2])%MD.length]]}
+function renderToday(){
+ const t=todayK(),d=new Date(),W=weekDays(0);
+ $('tdh').textContent=`Bu gün · ${dowName(t)}, ${d.getDate()} ${MO[d.getMonth()]}`;
+ const w=+S.water[t]||0;
+ $('btl').innerHTML=[...Array(WB()).keys()].map(i=>`<button class="${i<w?'on':''}" data-wb="${i}" aria-label="${i+1}-ci yarım litr">${BOT(i<w)}</button>`).join('');
+ $('wl').textContent=`${dec(w/2)} / ${dec(WB()/2)} litr`;
+ $('wd').innerHTML=wdots(k=>(+S.water[k]||0)>=WB());
+ let st=0;for(let n=tN()-(S.jr[t]?0:1);S.jr[dkey(fromN(n))];n--)st++;
+ $('js2').textContent=st?`${st} gün ardıcıl`:'';
+ $('jp').textContent='Bu günün sualı: '+JP[tN()%JP.length];
+ $('jb').textContent=S.jr[t]?'Bu gün yazdım ✓':'3 dəqiqə yazdım';$('jb').classList.toggle('on',!!S.jr[t]);
+ $('jd').innerHTML=wdots(k=>S.jr[k]);
+ const cnt=c=>W.filter(k=>(S.mv[k]||'').includes(c)).length,acts=[{c:'y',n:'Yoga'},{c:'p',n:'Pilates'}].concat(S.acts);
+ $('mvs').textContent=`yoga ${cnt('y')}/${ST().yoga} · pilates ${cnt('p')}/${ST().pilates}`;
+ $('mv').innerHTML='<span></span>'+DN.map(x=>`<span style="text-align:center">${x}</span>`).join('')+acts.map(a=>`<b style="display:flex;align-items:center;gap:2px">${esc(a.n)}${a.c!=='y'&&a.c!=='p'?`<button class="x" data-actx="${esc(a.c)}" aria-label="${esc(a.n)} sətrini sil" style="min-height:28px;padding:0 2px;border:0">✕</button>`:''}</b>`+W.map(k=>`<button class="${a.c==='y'?'y':a.c==='p'?'p':'s'} ${(S.mv[k]||'').includes(a.c)?'on':''}" data-mv="${k}|${a.c}" aria-label="${esc(a.n)}, ${dowName(k)}" ${dayN(k)>tN()?'disabled':''}>${(S.mv[k]||'').includes(a.c)?'✓':''}</button>`).join('')).join('');
+ const ti=((wkIdx(t)%12)+12)%12,T=TAC[ti];
+ $('tw').textContent=`taktika ${ti+1}/12`;
+ $('tac').innerHTML=`<b>${esc(T[0])}</b><p>${esc(T[1])}</p><p style="margin-top:8px"><strong>Bu həftənin tapşırığı:</strong> ${esc(T[2])}</p>`;
+ $('td').innerHTML=wdots(k=>S.mem[k],'data-mem="1" role="button" tabindex="0" aria-label="Bu gün etdim"');
+ const b=curBook(),tops=b?bookTopics(b):TT;
+ $('tsrc').textContent=b?`Mövzu oxuduğun kitabdan: “${b.t}”`:'Kitab əlavə edəndə mövzular həmin kitabdan seçiləcək.';
+ $('ttq').textContent=tops[(tN()+ttOff)%tops.length];
+ const tm=kAdd(t,1),M=mealOf(tm),dd=fromN(dayN(tm));
+ $('mdt').textContent=`${dowName(tm)}, ${dd.getDate()} ${MO[dd.getMonth()]}`;
+ $('ml').innerHTML=['Səhər','Günorta','Axşam'].map((n,i)=>`<div><em>${n}</em><span>${esc(M[i][0])}<small>${esc(M[i][1])}</small></span>${`<button data-ms="${i}" aria-label="${n} üçün başqa təklif">↻</button>`}</div>`).join('');
+ $('prep').innerHTML='<strong>Evə gedəndə:</strong> '+esc(M.map(x=>x[1]).join(' '));
+}
+
+/* ---- render: this week ---- */
+function renderWeek(){
+ const W=weekDays(0),wk=W[0],a=dayN(wk),m0=fromN(a),m6=fromN(a+6);
+ $('wkh2').textContent=`Bu həftə · ${fmtD(m0)} – ${fmtD(m6)}`;
+ const P=bookPlan(),pr=pagesRead(null,a,a+6),wf=S.books.filter(b=>b.done&&dayN(b.done)>=a&&dayN(b.done)<=a+6).length,tgt=Math.max(1,Math.ceil(P.req*7));
+ const cnt=f=>W.filter(f).length,mvc=c=>cnt(k=>(S.mv[k]||'').includes(c));
+ const past=Math.min(7,tN()-a+1);
+ const oth=W.reduce((n,k)=>n+S.acts.filter(x=>(S.mv[k]||'').includes(x.c)).length,0);
+ const rows=[
+  ['Kitab',`${pr} / ${tgt} səhifə`,pr/tgt,'#2b3bd6',`${wf} kitab bitirdin. Hədəf üçün həftədə təxminən ${tgt} səhifə lazımdır.`],
+  ['Yoga',`${mvc('y')} / ${ST().yoga}`,mvc('y')/Math.max(1,ST().yoga),'#d4462a',''],
+  ['Pilates',`${mvc('p')} / ${ST().pilates}`,mvc('p')/Math.max(1,ST().pilates),'#a62a68',''],
+  ['Başqa idman',`${oth} dəfə`,Math.min(1,oth/2),'#0f6e74',S.acts.map(x=>x.n).join(', ')],
+  [`Su (${dec(WB()/2)} litr)`,`${cnt(k=>(+S.water[k]||0)>=WB())} / 7 gün`,cnt(k=>(+S.water[k]||0)>=WB())/7,'#1a7fc4',''],
+  ['Jurnal',`${cnt(k=>S.jr[k])} / 7 gün`,cnt(k=>S.jr[k])/7,'#5b3fb8',''],
+  ['Yaddaş tapşırığı',`${cnt(k=>S.mem[k])} / 7 gün`,cnt(k=>S.mem[k])/7,'#2b3bd6',`Həftənin ${past}-ci günü.`]];
+ $('wrows').innerHTML=rows.map(([n,v,p,c,s])=>`<div class="wr" style="--c:${c}"><b>${n}</b><span>${esc(v)}</span><div class="bar"><i style="width:${Math.min(100,Math.round(100*p))}%"></i></div>${s?`<small>${esc(s)}</small>`:''}</div>`).join('');
+ const sp=speakWeek(wk),x=S.spk[wk]||{};
+ $('wspk').innerHTML=`<h3>Natiqlik <small>${esc(sp.P.n)}</small></h3><label><input type="checkbox" data-spk="r" ${x.r?'checked':''} style="--c:#2b3bd6"><span><strong>Oxu:</strong> “${esc(sp.bk.t)}” (${esc(sp.bk.a)}), 1–2 fəsil</span></label><label><input type="checkbox" data-spk="v" ${x.v?'checked':''} style="--c:#2b3bd6"><span><strong>İzlə:</strong> ${esc(sp.v)}</span></label><label><input type="checkbox" data-spk="l" ${x.l?'checked':''} style="--c:#2b3bd6"><span><strong>Dinlə:</strong> “Think Fast, Talk Smart” podkastından ${esc(sp.p)} mövzusunda 1 epizod</span></label><p class="sub">Praktika üçün “Bu gün” panelindəki 1 dəqiqəlik spontan çıxış kifayətdir.</p>`;
+ const N=cpNow(),mm=cpMonth();
+ $('wskl').innerHTML=`<h3>Öyrənmə planı <small>${MOF[+mm.slice(5)-1]} ${mm.slice(0,4)} · ${S.cplan.filter(c=>c.d).length}/${S.cplan.length}</small></h3>${N.length?N.map(c=>`<label><input type="checkbox" data-cp="${esc(c.id)}" ${c.d?'checked':''} style="--c:${ACOL[c.a]||'#0f6e74'}"><span>${esc(c.t)} <span class="tag">${esc(AREA[c.a]||c.a)}</span>${c.m<mm?' <span class="tag" style="background:var(--acc);color:#fff">gecikib</span>':''}${c.n?`<br><span class="sub">${esc(c.n)}</span>`:''}</span></label>`).join(''):`<p class="sub">Bu ay üçün tapşırıq yoxdur. <a href="#c1" data-cat="c1">Karyera</a> bölməsində öyrənmə planına tapşırıq əlavə et.</p>`}`;
+}
+function renderMonth(){
+ const now=new Date(),y=now.getFullYear(),m=y<2027?1:now.getMonth()+1;
+ $('msh').textContent=`${MOF[m-1]} ${y<2027?2027:y} addımları`;
+ const L=S.cats.flatMap(c=>c.goals.flatMap(g=>g.steps.filter(s=>s.m===m).map(s=>({c,g,s}))));
+ $('mst').innerHTML=L.length?L.map(({c,g,s})=>`<li><label style="--c:${esc(c.color)}"><input type="checkbox" data-s="${esc(s.id)}" ${s.d?'checked':''}><div><span${s.d?' style="text-decoration:line-through;color:var(--mute)"':''}>${esc(s.t)}</span><small>${esc(c.name)} · ${esc(g.title)}</small></div></label></li>`).join(''):'<li class="sub">Bu ay üçün addım yoxdur.</li>';
+}
+
+/* ---- render: fines ---- */
+function autoStat(r,wk){
+ if(!r.auto)return null;const a=dayN(wk),D=[...Array(7)].map((_,i)=>dkey(fromN(a+i)));
+ if(r.auto==='mv'){const y=D.filter(k=>(S.mv[k]||'').includes('y')).length,p=D.filter(k=>(S.mv[k]||'').includes('p')).length;return{ok:y>=ST().yoga&&p>=ST().pilates,txt:`yoga ${y}/${ST().yoga}, pilates ${p}/${ST().pilates}`}}
+ if(r.auto==='water'){const n=D.filter(k=>(+S.water[k]||0)>=WB()).length;return{ok:n>=7,txt:`${n}/7 gün ${dec(WB()/2)} litr`}}
+ if(r.auto==='book'){const n=S.books.filter(b=>b.done&&dayN(b.done)>=a&&dayN(b.done)<=a+6).length;return{ok:n>=1,txt:`${n} kitab bitirildi`}}
+ return null}
+const weekOpen=wk=>dayN(wk)+6<=tN()||(dayN(wk)<=tN()&&new Date().getDay()===0);
+function eff(r,wk){const e=(S.log[wk]||{})[r.id]||{};if(e.s)return{s:e.s,a:e.a??r.a,p:!!e.p,man:1};const au=autoStat(r,wk);if(au&&weekOpen(wk)&&dayN(wk)>=dayN(S.start||'2026-12-07'))return{s:au.ok?'ok':'miss',a:r.a,p:!!e.p,au};return{s:null,a:r.a,p:!!e.p,au}}
+function allWeeks(){const set=new Set(Object.keys(S.log));if(S.rules.some(r=>r.auto)){for(let n=dayN(S.start||'2026-12-07');n<=tN();n+=7)set.add(dkey(fromN(n)))}return[...set]}
+function fineTotals(){let f=0,p=0,c=0;for(const wk of allWeeks())for(const r of S.rules){const e=eff(r,wk);if(e.s==='miss'){f+=+e.a||0;c++;if(e.p)p+=+e.a||0}}
+ for(const [wk,w] of Object.entries(S.log))for(const [rid,e] of Object.entries(w))if(!S.rules.some(r=>r.id===rid)&&e.s==='miss'){f+=+e.a||0;c++;if(e.p)p+=+e.a||0}
+ return{f,p,c}}
+let wOff=0;try{wOff=+sessionStorage.getItem('vbWk')||0}catch(e){}
+function renderFine(){
+ const dow=new Date().getDay(),sun=dow===0,maxOff=sun?0:-1;if(wOff>maxOff)wOff=maxOff;
+ const m=monday(wOff),e=new Date(m);e.setDate(m.getDate()+6);const w=S.log[dkey(m)]||{};
+ $('wkl').textContent=`${fmtD(m)} – ${fmtD(e)} ${e.getFullYear()}`+(wOff===0?' · bu həftə':wOff===-1?' · keçən həftə':'');
+ $('wn').disabled=wOff>=maxOff;$('wt').textContent=sun?'Bu həftə':'Keçən həftə';
+ const wk0=dkey(m),un=S.rules.filter(r=>!eff(r,wk0).s).length;
+ $('lock').textContent=sun?(un?`Bu gün bazardır. Həftənin hesabını vermək vaxtıdır: ${un} öhdəlik qiymətləndirilməyib.`:''):`Bu həftənin hesabı bazar günü açılır. ${7-dow} gün qaldı. Görəsən bu həftə nə qədər geri düşmüsən?`+(wOff===-1&&un&&(Object.keys(S.log).length||dayN(dkey(m))+6>=dayN('2027-01-01'))?` Keçən həftədə ${un} öhdəlik hələ qiymətləndirilməyib.`:'');
+ const a0=dayN(dkey(m)),wkd=[...Array(7)].map((_,i)=>dkey(fromN(a0+i))),wr=pagesRead(null,a0,a0+6),wf=S.books.filter(b=>b.done&&dayN(b.done)>=a0&&dayN(b.done)<=a0+6).length;
+ $('wkh').textContent=`Həmin həftə: ${wf} kitab bitirmisən (${wr} səhifə), ${wkd.filter(k=>(+S.water[k]||0)>=WB()).length} gün su hədəfinə çatmısan, ${wkd.filter(k=>(S.mv[k]||'').includes('y')).length} dəfə yoga, ${wkd.filter(k=>(S.mv[k]||'').includes('p')).length} dəfə pilates etmisən.`;
+ const t=fineTotals();
+ $('tot').innerHTML=`<div><b>${esc(money(t.f))}</b>cəmi cərimə (${t.c} dəfə)</div><div><b>${esc(money(t.p))}</b>saving-ə qoyulub</div><div><b>${esc(money(t.f-t.p))}</b>hələ qoyulmalı</div>`;
+ $('red').textContent=ruleEdit?'Hazırdır':'Qaydalar';
+ if(ruleEdit){$('rl').innerHTML=S.rules.map(r=>`<li><div class="ed"><input data-rt="${esc(r.id)}" value="${esc(r.t)}" aria-label="Öhdəlik"><input data-ra="${esc(r.id)}" type="number" min="0" step="1" value="${esc(r.a)}" aria-label="Cərimə, manat"><button class="x" data-rd="${esc(r.id)}" aria-label="Öhdəliyi sil">✕</button></div></li>`).join('')+'<li><button id="radd">+ Öhdəlik əlavə et</button></li>';return}
+ $('rl').innerHTML=S.rules.length?S.rules.map(r=>{const x=eff(r,wk0);return `<li><span class="rt">${esc(r.t)}${x.au?`<br><span class="sub" style="font-weight:400">Avtomatik: ${esc(x.au.txt)}${x.man?' · sən əl ilə dəyişmisən':''}</span>`:''}</span><button class="${x.s==='ok'?'on ok':''}" data-ok="${esc(r.id)}">Etdim</button><button class="${x.s==='miss'?'on miss':''}" data-miss="${esc(r.id)}">Etmədim · ${esc(money(x.a))}</button>${x.s==='miss'?`<label class="paid"><input type="checkbox" data-paid="${esc(r.id)}" ${x.p?'checked':''}> Pulu saving-ə qoydum</label>`:''}</li>`}).join(''):'<li>Hələ öhdəlik yoxdur. “Qaydalar” düyməsi ilə əlavə edin.</li>';
+}
+function mark(id,s){const k=dkey(monday(wOff)),w=S.log[k]=S.log[k]||{},r=S.rules.find(r=>r.id===id),cur=eff(r,k);if(w[id]?.s===s||(!w[id]?.s&&cur.s===s&&!cur.man)){if(w[id]?.s===s)delete w[id].s;else w[id]={...(w[id]||{}),s,a:+r.a||0}}else w[id]={...(w[id]||{}),s,a:+r.a||0,p:false};if(w[id]&&!w[id].s&&!w[id].p)delete w[id];if(!Object.keys(w).length)delete S.log[k];save()}
+function setWk(n){wOff=n;try{sessionStorage.setItem('vbWk',n)}catch(e){}renderFine()}
+
+/* ---- render: goals ---- */
+let selCat=(location.hash||'').slice(1);
+function goal(c,g){
+ const p=pct(g),o=open.has(g.id),n=g.steps.filter(s=>s.d).length,steps=[...g.steps].sort((a,b)=>(a.m||13)-(b.m||13));
+ return `<article class="goal" style="--c:${esc(c.color)}"><div class="gh"><h4>${esc(g.title)}</h4><button data-eg="${esc(g.id)}">Redaktə</button></div>${g.why?`<p class="why">${esc(g.why)}</p>`:'<div style="height:10px"></div>'}<div class="bar"><i style="width:${p}%"></i></div><div class="meta"><span>${n}/${g.steps.length} addım · ${p}%</span><span>${g.due?'Son tarix: '+MO[g.due-1]:''}</span></div>${o?`<ul class="steps">${steps.map(s=>`<li class="${s.d?'done':''}"><input type="checkbox" data-s="${esc(s.id)}" ${s.d?'checked':''} aria-label="${esc(s.t)}"><span>${esc(s.t)}</span><em>${s.m?MO[s.m-1]:''}</em><button class="x" data-ds="${esc(s.id)}" aria-label="Addımı sil">✕</button></li>`).join('')}</ul><form class="add" data-ag="${esc(g.id)}"><input name="t" placeholder="Yeni kiçik addım…" required aria-label="Yeni addım"><select name="m" aria-label="Ay"><option value="0">Ay</option>${MO.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select><button>Addım əlavə et</button></form>`:''}<button class="tgl" data-tg="${esc(g.id)}">${o?'Addımları gizlət':'Addımları göstər'}</button></article>`;
+}
+function renderGoals(){
+ if(!S.cats.some(c=>c.id===selCat))selCat='';
+ $('tiles').innerHTML=S.cats.map(c=>{const st=c.goals.flatMap(g=>g.steps),p=st.length?Math.round(100*st.filter(s=>s.d).length/st.length):0;return `<button class="tile ${c.id===selCat?'sel':''}" style="--c:${esc(c.color)}" data-cat="${esc(c.id)}" aria-pressed="${c.id===selCat}"><b>${esc(c.name)}</b><span><small>${c.goals.length} məqsəd · ${p}%</small><div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div></span></button>`}).join('')+'<button class="tile add" id="addcat">+ Yeni kateqoriya</button>';
+ const c=S.cats.find(c=>c.id===selCat);
+ if(!c){$('cpan').innerHTML='';return}
+ $('cpan').innerHTML=`<div class="cp" style="--c:${esc(c.color)}"><h3>${esc(c.name)}</h3><div class="gl">${c.goals.map(g=>goal(c,g)).join('')}<button class="newg" data-ng="${esc(c.id)}">+ Məqsəd əlavə et</button></div>${tools(c.id)}</div>`;
+}
+function tools(id){
+ if(id==='c1')return careerTool()+speakTool();
+ if(id==='c3')return booksTool()+readTool()+memTool();
+ if(id==='c2')return healthTool();
+ if(id==='c4')return spiritTool();
+ return '';
+}
+function monthCount(f){const n=new Date(),a=dayN(dkey(new Date(n.getFullYear(),n.getMonth(),1)));let c=0;for(let i=a;i<=tN();i++)if(f(dkey(fromN(i))))c++;return c}
+function healthTool(){
+ const yc=monthCount(k=>(S.mv[k]||'').includes('y')),pc=monthCount(k=>(S.mv[k]||'').includes('p')),sc=monthCount(k=>(S.mv[k]||'').includes('s')),wc=monthCount(k=>(+S.water[k]||0)>=WB());
+ return `<div class="tool"><h3>Bu ay</h3><p class="sub">Gündəlik qeydlər “Bu gün” panelindədir.</p><div class="cnt"><div><b>${yc}</b>dəfə yoga</div><div><b>${pc}</b>dəfə pilates</div><div><b>${sc}</b>dəfə idman</div><div><b>${wc}</b>gün su hədəfi</div></div></div>`}
+function spiritTool(){return `<div class="tool"><h3>Bu ay</h3><div class="cnt"><div><b>${monthCount(k=>S.jr[k])}</b>gün jurnal</div></div><p class="sub" style="margin-top:8px">Jurnal cərimə olmadan, yalnız xatırlatma kimi izlənir.</p></div>`}
+function memTool(){const ti=((wkIdx(todayK())%12)+12)%12;return `<div class="tool"><h3>Yaddaş taktikaları</h3><p class="sub">Hər həftə biri. İndi ${ti+1}-ci taktikadır.</p><ol style="padding-left:20px;display:grid;gap:6px">${TAC.map((x,i)=>`<li${i===ti?' style="font-weight:600"':''}>${esc(x[0])}: ${esc(x[2])}</li>`).join('')}</ol></div>`}
+function careerTool(){
+ const ms=[...new Set(S.cplan.map(c=>c.m))].sort(),mm=cpMonth(),done=S.cplan.filter(c=>c.d).length,n=S.cplan.length;
+ return `<div class="tool"><h3>Öyrənmə planı</h3><p class="sub">Bacarıq, kurs, sertifikat və ya layihə tapşırıqlarını aylara böl. Hər ayın tapşırıqları “Bu həftə” bölməsində avtomatik çıxır.</p>
+ <form class="bform" id="cpf" style="margin-top:12px"><label class="w">Tapşırıq<input name="t" required placeholder="Məsələn: SQL window functions kursunu bitirmək"></label><label>Sahə<select name="a">${Object.entries(AREA).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label><label>Ay<input name="m" type="month" required value="${mm}"></label><label class="w">Qeyd və mənbə<input name="n" placeholder="İstəyə bağlı: sayt, kurs, kitab"></label><button class="pri w">Plana əlavə et</button></form>
+ ${n?`<div class="bar" style="--c:#0f6e74;margin:12px 0 4px"><i style="width:${Math.round(100*done/n)}%"></i></div><p class="sub">${done}/${n} tamamlanıb</p>`:''}
+ ${ms.map(m=>`<details ${m===mm?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center">${MOF[+m.slice(5)-1]} ${m.slice(0,4)} · ${S.cplan.filter(c=>c.m===m&&c.d).length}/${S.cplan.filter(c=>c.m===m).length}</summary><ul class="steps">${S.cplan.filter(c=>c.m===m).map(c=>`<li class="${c.d?'done':''}"><input type="checkbox" data-cp="${esc(c.id)}" ${c.d?'checked':''} style="--c:${ACOL[c.a]||'#0f6e74'}" aria-label="${esc(c.t)}"><span>${esc(c.t)}<br><small class="sub">${esc(AREA[c.a]||c.a)}${c.cost?` · ${esc(c.cost)} USD`:''}${c.n?` · ${esc(c.n)}`:''}</small></span><button class="x" data-cpx="${esc(c.id)}" aria-label="Sil">✕</button></li>`).join('')}</ul></details>`).join('')}</div>`}
+function speakTool(){const cur=speakWeek(dkey(monday(0))).ph,st=b=>S.toread.find(x=>x.sid===b.id);
+ return `<div class="tool"><h3>Natiqlik: nəzəri plan</h3><p class="sub">Hər həftə “Bu həftə” bölməsində bir kitab fəsli, bir video və bir podkast epizodu çıxır.</p><div class="qs">${SPH.map((q,i)=>`<div class="${i===cur?'now':''}" style="--c:${q.c}"><b>${esc(q.n)}</b><small>${esc(q.m)}</small><p>${q.b.map(id=>esc(SBOOKS.find(b=>b.id===id).t)).join(' · ')}</p></div>`).join('')}</div>
+ <h4 style="font-size:18px;margin:18px 0 4px">Təklif etdiyim kitablar</h4><p class="sub">Araşdır. Bəyəndiyini “Oxu siyahısına əlavə et” ilə 40 kitab hədəfinə əlavə et. Siyahı Təhsil bölməsindədir.</p>
+ <ul class="steps">${SBOOKS.map(b=>`<li><span><strong>${esc(b.t)}</strong> · ${esc(b.a)}<br><small class="sub">${esc(b.w)}</small></span>${st(b)?'<em>siyahıdadır ✓</em>':`<button data-sbadd="${b.id}" style="min-height:40px;font-size:14px">Oxu siyahısına əlavə et</button>`}</li>`).join('')}</ul>
+ <h4 style="font-size:18px;margin:18px 0 4px">Videolar</h4><ul style="padding-left:20px;display:grid;gap:4px">${SVID.slice(0,7).map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`}
+function readTool(){return `<div class="tool"><h3>Oxu siyahısı</h3><p class="sub">Oxumaq istədiyin kitablar. “Oxumağa başla” basanda kitab izləyicisinə keçir, yalnız səhifə sayını yazırsan.</p><ul class="steps">${S.toread.length?S.toread.map(b=>`<li><span><strong>${esc(b.t)}</strong>${b.a?` · ${esc(b.a)}`:''}</span><button data-rstart="${esc(b.id)}" style="min-height:40px;font-size:14px">Oxumağa başla</button><button class="x" data-rdel="${esc(b.id)}" aria-label="Siyahıdan sil">✕</button></li>`).join(''):'<li class="sub">Siyahı boşdur. Karyera → Natiqlik bölməsindən kitab əlavə edə bilərsən.</li>'}</ul></div>`}
+function booksTool(){
+ const P=bookPlan(),{B,goal,t,Y0,fin,left,rem,avg,openB,inProg,req}=P;
+ const p14=pace(null),sk=spd('kağız'),so=spd('online'),sa=spd(null),pc=sa||p14;
+ const proj=pc>0?Math.floor(fin+(pc*left+inProg)/avg):null;
+ let st;if(t<Y0)st=`2027-yə ${Y0-t} gün qalıb. Plan: həftədə ${dec((goal/52).toFixed(1))} kitab, gündə təxminən ${Math.ceil(goal*avg/365)} səhifə.`;
+ else{const exp=goal*(t-Y0+1)/365,df=fin-exp;st=Math.abs(df)<.5?'Tam plan üzrəsən.':df>0?`Plandan ${dec(df.toFixed(1))} kitab öndəsən.`:`Plandan ${dec((-df).toFixed(1))} kitab geridəsən.`}
+ const kp=[[Math.ceil(req)+' səhifə/gün','hədəf üçün lazım olan temp'],[sk?Math.round(sk)+' səhifə/gün':'hələ yoxdur','sürətin: kağız kitab'],[so?Math.round(so)+' səhifə/gün':'hələ yoxdur','sürətin: online'],[p14?Math.round(p14)+' səhifə/gün':'hələ yoxdur','son 14 günün tempi'],[pc?Math.ceil(250/pc)+' gün':'hələ yoxdur','növbəti 250 səhifəlik kitab'],[proj!==null?proj+' kitab':'hələ yoxdur','bu templə il sonu proqnozu']];
+ const cnt=Array(12).fill(0);for(const b of B)if(b.done&&b.done.startsWith('2027-'))cnt[+b.done.slice(5,7)-1]++;
+ const tg=goal/12,top=Math.max(tg*1.5,...cnt);
+ const tips=[];
+ if(!pc)tips.push('Bitirdiyin kitabı neçə günə oxuduğunu yaz və ya hər gün səhifəni yenilə. Sürətini bundan hesablayacağam.');
+ else if(pc<req){const gap=Math.ceil(req-pc);tips.push(`Gündə təxminən ${gap} səhifə çatışmır. Bu, təxminən ${Math.ceil(gap*1.5)} dəqiqədir: səhər və yatmadan əvvəl ${Math.ceil(gap*.75)} dəqiqə əlavə et.`)}
+ else tips.push(`Sürətin kifayətdir. Belə davam etsən, il sonuna təxminən ${proj} kitab bitirəcəksən.`);
+ if(sk&&so)tips.push(`Kağız kitabda gündə ${Math.round(sk)}, online formatda ${Math.round(so)} səhifə oxuyursan. ${sk>=so?'Kağız':'Online'} formatda daha sürətlisən.`);
+ tips.push('Eyni vaxtda 2 kitab oxu: kağız kitab evdə, online kitab yolda.');
+ const dSun=(7-new Date().getDay())%7+1;
+ const cards=openB.map(b=>{const r=Math.max(0,b.pg-(+b.cur||0)),bp=spd(b.f)||pace(b.f)||pc,src=spd(b.f)?`${b.f==='online'?'online':'kağız'} kitablardakı sürətinə görə`:sa?'bitirdiyin kitablara görə':'son günlərin tempinə görə',p=Math.min(100,100*(+b.cur||0)/b.pg);
+  const est=bp>0?`${src} (gündə ${Math.round(bp)} səhifə) təxminən <b>${Math.ceil(r/bp)} günə</b> bitirəcəksən: <b>${esc(fmtD(fromN(t+Math.ceil(r/bp)-1)))}</b>.`:req>0?`Plan tempi ilə (gündə ${Math.ceil(req)} səhifə) təxminən <b>${Math.ceil(r/Math.ceil(req))} günə</b> bitər.`:'';
+  return `<article class="bk"><h4><span>${esc(b.t)}</span><span class="tag">${b.f==='online'?'Online':'Kağız'}</span></h4><div class="meta"><span>${esc(b.cur||0)} / ${esc(b.pg)} səhifə</span><span>${Math.round(p)}%</span></div><div class="bar"><i style="width:${p}%"></i></div><p class="est">${est} Bazar gününə qədər bitirmək üçün gündə <b>${Math.ceil(r/dSun)} səhifə</b> lazımdır.</p><form class="bu" data-bk="${esc(b.id)}"><input type="number" min="0" max="${esc(b.pg)}" inputmode="numeric" placeholder="İndi neçənci səhifədəsən?" aria-label="Hazırkı səhifə" required><button>Yenilə</button><button type="button" data-bdn="${esc(b.id)}">Bitirdim</button><button type="button" class="x" data-bx="${esc(b.id)}" aria-label="Kitabı sil">✕</button></form></article>`}).join('')||'<p class="est">Oxuduğun kitabı yuxarıda əlavə et.</p>';
+ const dn=B.filter(b=>b.done).sort((a,b)=>b.done.localeCompare(a.done));
+ return `<div class="tool"><h3>Kitab izləyicisi</h3><div class="bks"><div class="bs"><h4 style="margin:0">${goal} kitab · 2027</h4><div class="bn">${fin}<span> / ${goal}</span></div><div class="bar"><i style="width:${Math.min(100,100*fin/goal)}%"></i></div><p class="st">${esc(st)}</p><div class="kp">${kp.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div><div class="mo">${cnt.map(c=>`<i style="height:${100*c/top}%"></i>`).join('')}<span class="tl" style="bottom:${100*tg/top}%"></span></div><div class="mll">${MO.map(m=>`<span>${m[0]}</span>`).join('')}</div><h4>Hədəfə çatmaq üçün</h4><ul>${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div><form class="bform" id="bf"><h4>Yeni kitab</h4><label class="w">Kitabın adı<input name="t" required placeholder="Məsələn: Atomic Habits"></label><label>Səhifə sayı<input name="pg" type="number" min="1" required inputmode="numeric"></label><label>Hazırkı səhifə<input name="cur" type="number" min="0" value="0" inputmode="numeric"></label><label class="w">Format<select name="f"><option value="kağız">Kağız kitab</option><option value="online">Online / elektron</option></select></label><label class="w"><span style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="fin" id="bck"> Bu kitabı artıq bitirmişəm</span></label><label class="fx" hidden>Neçə günə bitirdin?<input name="days" type="number" min="1" inputmode="numeric"></label><label class="fx" hidden>Bitmə tarixi<input name="dd" type="date"></label><button class="pri w">Kitab əlavə et</button></form>${cards}<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Bitirilən kitablar (${dn.length}) · gün sayını düzəldə bilərsən</summary><ul class="dlist">${dn.map(b=>{const d=b.log?.[0]?.d,days=b.days||(d?dayN(b.done)-dayN(d)+1:null);return `<li><span>${esc(b.t)} · ${b.f==='online'?'online':'kağız'} · ${esc(fmtD(fromN(dayN(b.done))))}</span><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="number" min="1" value="${esc(days||1)}" data-bdays="${esc(b.id)}" style="width:72px;min-height:36px;padding:4px 8px" aria-label="Neçə günə oxudun"> gün</label></li>`}).join('')}</ul></details></div></div></div>`;
+}
+
+/* ---- auto links between trackers and goals ---- */
+function autoSteps(){
+ const fin=S.books.filter(b=>b.done&&b.done.startsWith('2027-')).length;
+ for(const c of S.cats)for(const g of c.goals){
+  if(g.id==='g9'&&S.books.length)for(const st of g.steps){const mm=/^(\d+) kitab$/.exec(st.t);if(mm)st.d=fin>=+mm[1]}
+  for(const st of g.steps){if(!st.ref)continue;if(st.ref.startsWith('q:')){const L=S.cplan.filter(x=>x.m<=st.ref.slice(2)&&(st.ref==='q:2027-03'||x.m>'2027-03'));st.d=L.length>0&&L.every(x=>x.d)}else{const x=S.cplan.find(x=>x.id===st.ref);if(x)st.d=x.d}}
+ }
+}
+function render(){
+ const ae=document.activeElement,key=ae&&ae.dataset&&(ae.dataset.rt?'[data-rt="'+ae.dataset.rt+'"]':ae.dataset.ra?'[data-ra="'+ae.dataset.ra+'"]':ae.dataset.bdays?'[data-bdays="'+ae.dataset.bdays+'"]':null);
+ autoSteps();renderHero();renderToday();renderWeek();renderMonth();renderFine();renderGoals();
+ if(key){const el=document.querySelector(key);if(el)el.focus()}}
+
+/* ---- goal dialog ---- */
+const findStep=id=>{for(const c of S.cats)for(const g of c.goals){const s=g.steps.find(s=>s.id===id);if(s)return{c,g,s}}};
+const findGoal=id=>{for(const c of S.cats){const g=c.goals.find(g=>g.id===id);if(g)return{c,g}}};
+const keepOpen=()=>{try{sessionStorage.setItem('vbOpen',JSON.stringify([...open]))}catch(e){}};
+function fillSel(){$('fD').innerHTML='<option value="0">Seçilməyib</option>'+MO.map((m,i)=>`<option value="${i+1}">${m} 2027</option>`).join('');$('fC').innerHTML=S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
+function showF(on){for(const id of ['fW','fD','fC']){$(id).style.display=on?'':'none';$(id).previousElementSibling.style.display=on?'':'none'}}
+function edit(c,g){fillSel();editing={c,g,mode:'goal'};$('dt').textContent=g?'Məqsədi redaktə et':'Yeni məqsəd';$('fT').previousElementSibling.textContent='Böyük məqsəd';$('fT').value=g?.title||'';$('fW').value=g?.why||'';$('fD').value=String(g?.due||0);$('fC').value=c.id;showF(true);$('fDel').style.display=g?'':'none';$('fDel').textContent='Sil';$('dlg').showModal();$('fT').focus()}
+function openCat(){editing={mode:'cat'};$('dt').textContent='Yeni kateqoriya';$('fT').previousElementSibling.textContent='Kateqoriyanın adı';$('fT').value='';showF(false);$('fDel').style.display='none';$('dlg').showModal();$('fT').focus()}
+function selectCat(id){selCat=selCat===id?'':id;try{history.replaceState(null,'',selCat?'#'+selCat:location.pathname+location.search)}catch(e){location.hash=selCat}renderGoals();if(selCat)$('cpan').scrollIntoView({block:'start'})}
+
+/* ---- events ---- */
+const memT=()=>{const t=todayK();if(S.mem[t])delete S.mem[t];else S.mem[t]=1;save()};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.mem){e.preventDefault();memT()}});
+document.addEventListener('change',e=>{const d=e.target.dataset||{},t=e.target;
+ if(d.spk){const wk=dkey(monday(0)),x=S.spk[wk]=S.spk[wk]||{};x[d.spk]=t.checked;save();return}
+ if(d.cp){const x=S.cplan.find(x=>x.id===d.cp);if(x){x.d=t.checked;save()}return}
+ if(d.bdays){const k=S.books.find(x=>x.id===d.bdays);if(k){k.days=Math.max(1,Math.round(+t.value||1));save()}return}
+ if(d.paid){const k=dkey(monday(wOff)),w=S.log[k]=S.log[k]||{};w[d.paid]={...(w[d.paid]||{}),p:t.checked};save();return}
+ if(d.rt||d.ra){const r=S.rules.find(r=>r.id===(d.rt||d.ra));if(r){if(d.rt)r.t=t.value.trim()||r.t;else r.a=Math.max(0,+t.value||0);save()}return}
+ if(t.id==='bck'){document.querySelectorAll('#bf .fx').forEach(x=>x.hidden=!t.checked);const dd=document.querySelector('#bf [name=dd]');if(!dd.value)dd.value=todayK();return}
+ if(d.s){const f=findStep(d.s);if(f){f.s.d=t.checked;save()}}});
+document.addEventListener('submit',e=>{const t=e.target;
+ if(t.id==='cpf'){e.preventDefault();const f=new FormData(t),ti=String(f.get('t')).trim(),m=String(f.get('m'));if(ti&&/^\d{4}-\d{2}$/.test(m)){S.cplan.push({id:uid(),t:ti,a:String(f.get('a')),m,n:String(f.get('n')||'').trim(),d:false});save()}return}
+ if(t.id==='actf'){e.preventDefault();const n=String(new FormData(t).get('n')).trim();if(!n)return;const used=new Set(['y','p',...S.acts.map(a=>a.c)]),c=[...'sabcdefghijklmnoqrtuvwxz'].find(x=>!used.has(x));if(c){S.acts.push({c,n});save()}return}
+ if(t.id==='bf'){e.preventDefault();if(t.dataset.rid){S.toread=S.toread.filter(x=>x.id!==t.dataset.rid)}const f=new FormData(t),pg=Math.max(1,Math.round(+f.get('pg'))),ti=String(f.get('t')).trim();if(!ti)return;
+  if(f.get('fin')){const days=Math.max(1,Math.round(+f.get('days')||1)),dn=String(f.get('dd')||'')||todayK();S.books.push({id:uid(),t:ti,pg,cur:pg,f:String(f.get('f')),done:dn,man:1,days,log:[{d:kAdd(dn,1-days),p:0},{d:dn,p:pg}]})}
+  else{const cur=Math.max(0,Math.min(pg,Math.round(+f.get('cur')||0)));S.books.push({id:uid(),t:ti,pg,cur,f:String(f.get('f')),done:null,log:[{d:todayK(),p:cur}]})}
+  save();return}
+ const bk=t.dataset?.bk;if(bk){e.preventDefault();const v=t.querySelector('input').value;if(v!=='')setPage(bk,v);return}
+ const gid=t.dataset?.ag;if(gid){e.preventDefault();const f=findGoal(gid),fd=new FormData(t),tx=String(fd.get('t')).trim();if(f&&tx){f.g.steps.push({id:uid(),t:tx,m:+fd.get('m'),d:false});save();setTimeout(()=>document.querySelector(`[data-ag="${gid}"] input`)?.focus())}}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-mem]')){memT();return}
+ const a=e.target.closest('a[data-cat]');if(a){e.preventDefault();selCat='';selectCat(a.dataset.cat);return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cat)selectCat(d.cat);
+ else if(d.wb){const t=todayK(),w=+S.water[t]||0,i=+d.wb;S.water[t]=i<w?i:i+1;save()}
+ else if(b.id==='jb'){const t=todayK();if(S.jr[t])delete S.jr[t];else S.jr[t]=1;save()}
+ else if(d.mv){const[k,c]=d.mv.split('|'),v=S.mv[k]||'';S.mv[k]=v.includes(c)?v.replace(c,''):v+c;if(!S.mv[k])delete S.mv[k];save()}
+ else if(d.ms){const k=kAdd(todayK(),1),m=S.meals[k]&&S.meals[k].o?S.meals[k]:{o:[0,0,0]};m.o[+d.ms]++;S.meals[k]=m;save()}
+
+ else if(b.id==='ttn'){ttOff++;ttStop();renderToday()}
+ else if(b.id==='tts'){if(ttT){ttStop();return}let n=60;$('tts').textContent='Dayan';ttT=setInterval(()=>{n--;$('ttm').textContent=n>0?'0:'+pad(n):'Bitdi!';if(n<=0){clearInterval(ttT);ttT=null;$('tts').textContent='Yenidən'}},1000)}
+ else if(d.cpx){if(b.dataset.arm){S.cplan=S.cplan.filter(x=>x.id!==d.cpx);save()}else{b.dataset.arm=1;b.textContent='Sil?'}}
+ else if(d.actx){if(b.dataset.arm){S.acts=S.acts.filter(a=>a.c!==d.actx);for(const k of Object.keys(S.mv)){S.mv[k]=S.mv[k].split(d.actx).join('');if(!S.mv[k])delete S.mv[k]}save()}else{b.dataset.arm=1;b.textContent='Sil?'}}
+ else if(d.sbadd){const sb=SBOOKS.find(x=>x.id===d.sbadd);if(sb&&!S.toread.some(x=>x.sid===sb.id)){S.toread.push({id:uid(),sid:sb.id,t:sb.t,a:sb.a});save()}}
+ else if(d.rdel){S.toread=S.toread.filter(x=>x.id!==d.rdel);save()}
+ else if(d.rstart){const r=S.toread.find(x=>x.id===d.rstart),f=document.querySelector('#bf');if(r&&f){f.elements.t.value=r.t;f.dataset.rid=r.id;f.scrollIntoView({block:'center'});f.elements.pg.focus()}}
+ else if(d.bdn){const k=S.books.find(x=>x.id===d.bdn);if(k)setPage(k.id,k.pg)}
+ else if(d.bx){if(b.dataset.arm){S.books=S.books.filter(x=>x.id!==d.bx);save()}else{b.dataset.arm=1;b.textContent='Sil?'}}
+ else if(d.ok)mark(d.ok,'ok');else if(d.miss)mark(d.miss,'miss');
+ else if(d.rd){S.rules=S.rules.filter(r=>r.id!==d.rd);save()}
+ else if(b.id==='radd'){S.rules.push({id:uid(),t:'Yeni öhdəlik',a:20});save();setTimeout(()=>{const l=document.querySelectorAll('[data-rt]');l[l.length-1]?.select()})}
+ else if(b.id==='red'){ruleEdit=!ruleEdit;renderFine()}
+ else if(b.id==='wp')setWk(wOff-1);else if(b.id==='wn')setWk(wOff+1);else if(b.id==='wt')setWk(0);
+ else if(d.tg){open.has(d.tg)?open.delete(d.tg):open.add(d.tg);keepOpen();renderGoals()}
+ else if(d.ds){const f=findStep(d.ds);if(f){f.g.steps=f.g.steps.filter(s=>s.id!==d.ds);save()}}
+ else if(d.eg){const f=findGoal(d.eg);edit(f.c,f.g)}
+ else if(d.ng)edit(S.cats.find(c=>c.id===d.ng),null);
+ else if(b.id==='addcat')openCat();
+});
+function ttStop(){clearInterval(ttT);ttT=null;$('tts').textContent='Başla';$('ttm').textContent='1:00'}
+$('fX').onclick=()=>$('dlg').close();
+$('frm').addEventListener('submit',()=>{
+ const t=$('fT').value.trim();if(!t||!editing)return;
+ if(editing.mode==='cat'){const id=uid();S.cats.push({id,name:t,color:PAL[S.cats.length%PAL.length],goals:[]});selCat=id;save();return}
+ const{c,g}=editing,nc=S.cats.find(x=>x.id===$('fC').value)||c,data={title:t,why:$('fW').value.trim(),due:+$('fD').value};
+ if(g){Object.assign(g,data);if(nc!==c){c.goals=c.goals.filter(x=>x!==g);nc.goals.push(g)}}
+ else{const ng={id:uid(),...data,steps:[]};nc.goals.push(ng);open.add(ng.id);keepOpen()}
+ save()});
+let delArm=0;
+$('fDel').onclick=()=>{const{c,g}=editing;if(!g)return;if(Date.now()-delArm<4000){c.goals=c.goals.filter(x=>x!==g);$('dlg').close();save()}else{delArm=Date.now();$('fDel').textContent='Əminsiniz? Yenə basın'}};
+let motT;$('motto').addEventListener('input',e=>{S.motto=e.target.value;clearTimeout(motT);motT=setTimeout(save,900)});
+$('exp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));setStatus('JSON kopyalandı')}catch(e){$('d2t').textContent='JSON (əl ilə kopyalayın)';$('js').value=JSON.stringify(S);$('jOk').style.display='none';$('dlg2').showModal()}};
+$('imp').onclick=()=>{$('d2t').textContent='JSON-dan bərpa et';$('js').value='';$('jOk').style.display='';$('dlg2').showModal()};
+$('jX').onclick=()=>$('dlg2').close();
+$('frm2').addEventListener('submit',e=>{try{const n=JSON.parse($('js').value);if(!Array.isArray(n.cats))throw 0;localStorage.setItem(KEY,JSON.stringify(n));location.reload()}catch(x){e.preventDefault();setStatus('JSON düzgün deyil')}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S.cats.some(c=>c.id===h)&&h!==selCat){selCat=h;renderGoals()}});
+
+function openSet(){$('sB').value=ST().bookGoal;$('sW').value=String(WB());$('sY').value=ST().yoga;$('sP').value=ST().pilates;$('sReset').textContent='Hər şeyi sil';$('sd').showModal()}
+$('setb').onclick=openSet;$('sX').onclick=()=>$('sd').close();
+$('sfrm').addEventListener('submit',()=>{S.set={bookGoal:Math.max(1,Math.round(+$('sB').value||40)),bottles:+$('sW').value||4,yoga:Math.max(0,Math.min(7,Math.round(+$('sY').value||0))),pilates:Math.max(0,Math.min(7,Math.round(+$('sP').value||0)))};save()});
+let rArm=0;$('sReset').onclick=()=>{if(Date.now()-rArm<4000){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{rArm=Date.now();$('sReset').textContent='Əminsən? Bütün məlumat silinəcək. Yenə bas'}};
+$('dl').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vision-board-'+todayK()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);setStatus('Ehtiyat nüsxə yükləndi')};
+$('upf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=JSON.parse(await f.text());if(!Array.isArray(n.cats))throw 0;S=n;location.hash='';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}location.reload()}catch(x){setStatus('Fayl düzgün deyil')}e.target.value=''};
+function showWelcome(){$('welcome').hidden=!S.welcome}
+$('wok').onclick=()=>{S.welcome=0;save();showWelcome()};$('wset').onclick=openSet;
+showWelcome();
+render();
+setStatus(S.updated?'Bu cihazda saxlanılır':'Hazırdır');
+
+}
+</script>
+</body>
+</html>
